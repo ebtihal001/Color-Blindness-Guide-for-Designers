@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دليل الألوان لذوي الاضطرابات اللونية</title>
+<meta name="claude:search" content="دليل ثنائي اللغة (عربي وإنجليزي) للمصممين عن التصميم بالألوان لذوي اضطراب الرؤية اللونية. خمسة فصول بخلفيات من الألوان الأساسية في لوحة CUDO: افهم، جرّب، اختر، طبّق، تحقّق. يضم محاكي رؤية للصفحة كلها، وفحصًا استرشاديًا بلوحات نقطية، وبطاقات ألوان Okabe–Ito وCUDO، وأمثلة قبل وبعد، وفاحص تباين يشرح النتيجة بلغة بسيطة، وإحالات إلى مصادر مرخَّصة مثل ColorADD. مرجع نفاذية لونية بوضع فاتح وداكن.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* نظام اللون: الواجهة من محايدات CUDO، ولون التفاعل Okabe–Ito أزرق (#0072B2)،
+   ورؤوس الفصول من «الألوان الأساسية» في CUDO المخصصة للمساحات الكبيرة، وجسم كل فصل باللون نفسه مخفَّفًا 22% على الأبيض. */
+:root{
+  --bg:#FFFFFF;--fg:#000000;--surface:#F4F4F5;--card:#FFFFFF;--line:#C8C8CB;--edge:#6E7A86;--muted:#55606B;
+  --accent:#0072B2;--on-accent:#FFFFFF;--onband:#000000;
+  --body:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --max:1100px;--r:8px;color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000000;--fg:#C8C8CB;--surface:#17181A;--card:#17181A;--line:#3A3D42;--edge:#84919E;--muted:#A3ADB8;--accent:#56B4E9;--on-accent:#000000;--onband:#C8C8CB;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000000;--fg:#C8C8CB;--surface:#17181A;--card:#17181A;--line:#3A3D42;--edge:#84919E;--muted:#A3ADB8;--accent:#56B4E9;--on-accent:#000000;--onband:#C8C8CB;color-scheme:dark}
+html{scroll-padding-top:150px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.8;text-align:start}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{line-height:1.35;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+code{font-family:var(--mono)}
+code,.ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+[dir="rtl"] td.ltr,[dir="rtl"] th.ltr,[dir="rtl"] .big{text-align:right}
+:focus-visible{outline:3px solid var(--fg);outline-offset:2px;box-shadow:0 0 0 6px var(--bg)}
+.wrap{max-width:var(--max);margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--fg);color:var(--bg);padding:10px 16px;z-index:40;border-radius:6px}
+.skip:focus{top:calc(8px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">تخطَّ إلى المحتوى</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- Machado, Oliveira & Fernandes (2009), severity 1.0, linear RGB -->
+  <filter id="sim-p" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+  <filter id="sim-d" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+  <filter id="sim-t" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+  <filter id="sim-g" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter>
+</svg>
+
+<style>
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:2px solid var(--fg)}
+.top .wrap{padding-block:8px;display:flex;flex-direction:column;gap:7px}
+.r1{display:flex;gap:12px;align-items:center}
+.brand{font-weight:700;font-size:1rem}
+.simg{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.simg>span{font-size:.78rem;font-weight:600;color:var(--muted);margin-inline-end:4px}
+.ctrls{display:flex;gap:6px;align-items:center;margin-inline-start:auto;flex:none}
+.ib{font:inherit;font-size:1.05rem;font-weight:700;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--edge);background:var(--bg);color:var(--fg);cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+.ib svg{width:20px;height:20px}
+.pill,.simg button,.chips a{font:inherit;font-size:.8rem;font-weight:600;min-height:36px;padding:4px 11px;border-radius:999px;border:1.5px solid var(--edge);background:var(--bg);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.simg button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.simg button[aria-pressed="true"]::before{content:"✓"}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:3px;flex:1;min-width:0}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;font-size:.78rem;font-weight:700;background:var(--a);color:var(--at);border:1px solid var(--fg);font-family:var(--mono)}
+.banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.84rem;font-weight:600;border:2px dashed var(--fg);border-radius:6px;padding:5px 10px}
+.banner button{font:inherit;font-size:.8rem;font-weight:700;min-height:32px;padding:2px 12px;border-radius:6px;border:1.5px solid var(--fg);background:var(--bg);color:var(--fg);cursor:pointer}
+@media (max-width:760px){.r1{flex-wrap:wrap}.chips{order:3;flex:none;width:100%}.simg{flex-wrap:nowrap;overflow-x:auto;padding:2px}.simg button{flex:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="r1">
+      <div class="brand" data-t="brand">دليل الألوان</div>
+      <nav class="chips" aria-label="فصول الدليل" data-ta="navL">
+      <a href="#understand" style="--a:#0072B2;--at:#fff"><span class="num">1</span><span data-t="n1">افهم</span></a>
+      <a href="#experience" style="--a:#E69F00;--at:#000"><span class="num">2</span><span data-t="n2">جرّب</span></a>
+      <a href="#choose" style="--a:#009E73;--at:#000"><span class="num">3</span><span data-t="n3">اختر</span></a>
+      <a href="#apply" style="--a:#D55E00;--at:#000"><span class="num">4</span><span data-t="n4">طبّق</span></a>
+      <a href="#check" style="--a:#CC79A7;--at:#000"><span class="num">5</span><span data-t="n5">تحقّق</span></a>
+    </nav>
+      <div class="ctrls">
+        <button type="button" class="ib" id="lang" lang="en" aria-label="Switch to English" title="English">E</button>
+        <button type="button" class="ib" id="thm"></button>
+      </div>
+    </div>
+    <div class="simg" role="group" aria-label="محاكاة الرؤية اللونية" data-ta="simG">
+        <span data-t="simL">محاكاة الرؤية:</span>
+        <button type="button" data-v="n" aria-pressed="true" data-t="vn">طبيعي</button>
+        <button type="button" data-v="p" aria-pressed="false" data-t="vp">بروتان</button>
+        <button type="button" data-v="d" aria-pressed="false" data-t="vd">ديوتان</button>
+        <button type="button" data-v="t" aria-pressed="false" data-t="vt">تريتان</button>
+        <button type="button" data-v="g" aria-pressed="false" data-t="vg">رمادي</button>
+    </div>
+    <div class="banner" id="banner" role="status" hidden><span id="banner-t"></span><button type="button" id="banner-off" data-t="simOff">إيقاف المحاكاة</button></div>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--surface);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-block:clamp(34px,6vw,60px);display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(20px,4vw,48px);align-items:center}
+.hero canvas{width:280px;height:280px;max-width:100%;display:block}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero canvas{width:190px;height:190px;justify-self:center;order:-1}}
+.eyebrow{font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:12px}
+h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:700}
+.lede{font-size:clamp(1rem,2.1vw,1.15rem);color:var(--muted);max-width:60ch;margin-top:14px}
+.bars{display:grid;grid-template-columns:repeat(8,1fr);margin-top:26px;border:1px solid var(--fg);border-radius:var(--r);overflow:hidden}
+.bars div{padding:24px 4px 6px;font-size:.62rem;line-height:1.3;text-align:center;font-weight:600;min-width:0;overflow:hidden}
+.bars code{display:block;font-size:.58rem}
+@media (max-width:640px){.bars{grid-template-columns:repeat(4,1fr)}}
+
+.chap{--tint:color-mix(in srgb,var(--band) 22%,#FFFFFF);--bandbg:var(--band)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chap{--tint:color-mix(in srgb,var(--a) 9%,#000000);--bandbg:color-mix(in srgb,var(--a) 26%,#000000)}}
+:root[data-theme="dark"] .chap{--tint:color-mix(in srgb,var(--a) 9%,#000000);--bandbg:color-mix(in srgb,var(--a) 26%,#000000)}
+.c1{--a:#0072B2;--at:#FFFFFF;--band:#BFE4FF}
+.c2{--a:#E69F00;--at:#000000;--band:#FFCA80}
+.c3{--a:#009E73;--at:#000000;--band:#77D9A8}
+.c4{--a:#D55E00;--at:#000000;--band:#FFCABF}
+.c5{--a:#CC79A7;--at:#000000;--band:#C9ACE6}
+.chead{background:var(--bandbg);color:var(--onband);border-top:2px solid var(--fg);border-bottom:1px solid var(--fg)}
+.chead .wrap{display:flex;gap:18px;align-items:center;padding-block:28px}
+.chead .num{width:60px;height:60px;font-size:1.8rem;border-radius:12px;flex:none;border-width:2px}
+.chead h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700}
+.chead p{max-width:62ch;font-weight:500}
+.cbody{background:var(--tint)}
+section{padding-block:30px;border-bottom:1px solid var(--line)}
+.cbody section:last-child{border-bottom:0}
+h3{font-size:1.25rem;font-weight:700;margin-bottom:8px}
+h4{font-size:1rem;font-weight:700;margin-bottom:4px}
+.sub{color:var(--muted);max-width:66ch;margin-bottom:20px}
+.prose{max-width:66ch}.prose p+p{margin-top:14px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.card p,.card li{font-size:.93rem;color:var(--muted)}
+.big{font-family:var(--mono);font-size:1.7rem;font-weight:500;color:var(--fg);direction:ltr;unicode-bidi:isolate;display:block}
+.note{font-size:.88rem;color:var(--muted);border-inline-start:3px solid var(--edge);padding-inline-start:12px;margin-top:16px;max-width:75ch}
+.call{border:2px solid var(--fg);border-radius:var(--r);padding:14px 16px;margin-block:18px;background:var(--card)}
+ul.cl{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px}
+.btn{font:inherit;font-size:.86rem;font-weight:700;min-height:44px;padding:8px 16px;border-radius:8px;cursor:pointer;border:1.5px solid var(--edge);background:var(--card);color:var(--fg)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:.78rem}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:480px}
+th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;background:var(--surface);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--muted);font-size:.78rem;line-height:1.5}
+.dot{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid var(--fg);vertical-align:-3px;margin-inline-end:6px}
+.tag{display:inline-flex;gap:6px;align-items:center;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:2px solid #000;background:#fff;color:#000}
+.swg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(232px,1fr))}
+.sw{border:1px solid var(--edge);border-radius:var(--r);overflow:hidden;background:var(--card);min-width:0;display:flex;flex-direction:column}
+.sw .chip{height:68px;border-bottom:1px solid var(--fg)}
+.sw .meta{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sw .nm{font-weight:700;font-size:.95rem}.sw .nm span{font-weight:400;color:var(--muted);font-size:.78rem;margin-inline-start:6px}
+.sw .val{font-size:.8rem;color:var(--muted)}.sw .val code{color:var(--fg);font-size:.88rem;font-weight:500}
+.sim3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.sim3 div{font-size:.62rem;text-align:center;font-family:var(--mono);direction:ltr}
+.sim3 i{display:block;height:22px;border:1px solid var(--fg);border-radius:4px;margin-bottom:2px}
+.crs{font-size:.76rem;color:var(--muted);line-height:1.6}.crs b{color:var(--fg)}
+.pairs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pair{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;background:var(--card);font-size:.84rem}
+.pair .duo{display:flex;flex:none;border:1px solid var(--fg);border-radius:5px;overflow:hidden}.pair .duo i{width:22px;height:30px;display:block}
+.pair small{display:block;color:var(--muted);font-size:.74rem}
+.ba{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-bottom:8px}
+.fig{background:#FFFFFF;color:#000000;border:1px solid var(--edge);border-radius:var(--r);overflow:hidden;min-width:0}
+.fig>header{display:flex;padding:8px 12px;border-bottom:1px solid #C8C8CB;background:#F4F4F5}
+.fig .b{padding:14px}
+.ex{margin-bottom:30px}.ex>p{font-size:.9rem;color:var(--muted);margin-bottom:10px;max-width:70ch}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:10px;font-size:.88rem;border:1px solid #C8C8CB;border-radius:6px;padding:8px 10px}
+.row .d{width:14px;height:14px;border-radius:50%;flex:none}
+.row .m{width:22px;height:22px;border-radius:5px;flex:none;display:grid;place-items:center;font-size:.8rem;font-weight:700;color:#000;border:1px solid #000}
+.row .l{margin-inline-start:auto;font-size:.76rem;font-weight:700}
+.ff{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-size:.86rem}
+.ff .in{border:2px solid #6E7A86;border-radius:6px;padding:8px 10px;font-family:var(--mono);direction:ltr;text-align:left;font-size:.86rem}
+.hm{border-collapse:separate;border-spacing:3px;min-width:0;font-size:.74rem;width:100%}
+.hm td,.hm th{border:0;padding:7px 2px;text-align:center;background:none;font-weight:600}
+.hm td{border-radius:4px;font-family:var(--mono)}
+svg text{font-family:var(--body);direction:ltr}
+.cvt{display:grid;gap:20px;grid-template-columns:minmax(0,330px) minmax(250px,1fr);align-items:start}
+@media (max-width:680px){.cvt{grid-template-columns:1fr;justify-items:center}}
+.cvt canvas{width:100%;max-width:330px;aspect-ratio:1/1;display:block;border-radius:50%;border:1px solid var(--fg)}
+.cvt-side{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0}
+.prog{font-size:.8rem;font-weight:700;color:var(--muted)}
+.ansrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],select{font-family:var(--mono);font-size:.95rem;min-height:44px;padding:8px 10px;border:2px solid var(--edge);border-radius:8px;background:var(--card);color:var(--fg);direction:ltr;text-align:left;min-width:0}
+select{font-family:var(--body);direction:inherit;text-align:start;max-width:100%}
+.ansrow input{width:100px;text-align:center;font-size:1.15rem}
+.verdict{border:2px solid var(--fg);border-radius:var(--r);padding:14px 16px;background:var(--card)}
+.verdict p{font-size:.92rem;color:var(--muted)}
+.tool{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));align-items:stretch}
+.tool>div{display:flex;flex-direction:column;min-width:0}.tool #swap{align-self:flex-start}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:.84rem;font-weight:700}
+.field .inp{display:flex;gap:8px}
+.field input[type=color]{width:48px;height:44px;border:2px solid var(--edge);border-radius:8px;background:none;padding:2px;cursor:pointer;flex:none}
+.field input[type=text]{flex:1}
+.prev{padding:18px 16px;border:1px solid var(--fg);border-radius:var(--r);display:flex;flex-direction:column;gap:6px}
+.prev .lg{font-size:1.5rem;font-weight:700;line-height:1.3}.prev .smt{font-size:1rem}
+#res th:nth-child(n+2),#res td:nth-child(n+2){width:1%;white-space:nowrap;padding-inline:16px}
+#res td{vertical-align:middle}
+.how{margin-top:18px;flex:1;display:flex;flex-direction:column}.how h4{margin-bottom:10px}.how .cl{flex:1;justify-content:space-between;gap:12px}.how .cl li{font-size:.95rem}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px}
+.ratio{font-family:var(--mono);font-size:2.1rem;font-weight:500;direction:ltr;unicode-bidi:isolate}
+.vtxt{font-weight:700;font-size:1rem}
+.meter{margin:22px 0 16px}
+.mtrack{position:relative;height:30px;display:grid;grid-template-columns:36.1fr 13.3fr 14.6fr 36fr;border:1.5px solid var(--fg);border-radius:6px}
+.mtrack div:first-child{border-start-start-radius:4px;border-end-start-radius:4px}.mtrack div:nth-child(4){border-start-end-radius:4px;border-end-end-radius:4px}
+.mtrack div{font-size:.66rem;font-weight:700;display:grid;place-items:center;border-inline-end:1.5px solid var(--fg);font-family:var(--body);color:var(--fg);line-height:1.1;text-align:center;padding:0 2px}
+.mtrack div:last-child{border:0}
+.mtrack div:nth-child(1){background:repeating-linear-gradient(45deg,var(--surface) 0 5px,var(--card) 5px 10px)}
+.mtrack div:nth-child(2){background:var(--surface)}
+.mtrack div:nth-child(3),.mtrack div:nth-child(4){background:var(--card)}
+.mptr{position:absolute;top:-9px;bottom:-5px;width:3px;margin-inline-start:-1.5px;background:var(--fg);border-radius:0 0 2px 2px}
+.mptr::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--fg);border-bottom-width:0}
+.mlab{position:relative;height:18px;margin-top:3px;font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+.mlab span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;unicode-bidi:plaintext}
+.mlab span:first-child{transform:none}.mlab span:last-child{transform:translateX(-100%)}
+[dir="rtl"] .mlab span{transform:translateX(50%)}[dir="rtl"] .mlab span:first-child{transform:none}[dir="rtl"] .mlab span:last-child{transform:translateX(100%)}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.86rem;margin-top:12px}
+.sugg>span{width:100%;font-weight:600}
+.sugg:empty{display:none}
+.sugg button{display:inline-flex;gap:6px;align-items:center}
+.sugg i{width:16px;height:16px;border-radius:4px;border:1px solid var(--fg);display:inline-block}
+.chk{display:flex;flex-direction:column;gap:8px;list-style:none;padding:0;margin:0}
+.chk label{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:var(--accent)}
+.lic h4{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{font-size:.7rem;font-weight:700;border:1.5px solid var(--fg);border-radius:999px;padding:1px 8px;color:var(--fg)}
+.dz{font-size:.84rem!important;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.dz b{color:var(--fg)}
+.licg{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.lic{display:grid;grid-template-rows:subgrid;grid-row:span 8;row-gap:6px;margin-bottom:12px}
+.lic dl{display:contents}.lic dt{margin-top:6px}
+.lic dt{font-size:.78rem;font-weight:700;color:var(--fg)}
+.lic dd{margin:0;font-size:.9rem;color:var(--muted)}
+footer{padding-block:34px;font-size:.84rem;color:var(--muted);border-top:2px solid var(--fg)}
+footer li{margin-bottom:6px}
+.credit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px 32px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.credit small{display:block;font-size:.74rem;font-weight:700;letter-spacing:.04em}
+.credit b{display:block;font-size:1.1rem;color:var(--fg);line-height:1.5}
+.credit p{grid-column:1/-1;font-size:.8rem;padding-top:14px;border-top:1px solid var(--line)}
+</style>
+
+<main id="main"><div id="view">
+
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow" data-t="heroK">مرجع عربي للمصممين · مبني على WCAG و Color Universal Design</div>
+    <h1 data-t="heroT">دليل الألوان لذوي الاضطرابات اللونية</h1>
+    <p class="lede" data-t="heroL">كيف تصمّم بالألوان بحيث تصل المعلومة إلى كل من يراها: ألوان مُختبَرة، ومعايير تباين تُقاس، وقواعد تمنع أن يحمل اللون المعلومة وحده.</p>
+    <div class="bars" id="bars"></div>
+  </div>
+  <canvas id="heroDots" width="280" height="280" aria-hidden="true"></canvas>
+</div></div>
+
+<!-- ============ 1 ============ -->
+<div class="chap c1" id="understand">
+<div class="chead"><div class="wrap"><span class="num">1</span><div><h2 data-t="c1t">افهم</h2><p data-t="c1s">ما المشكلة، ومن يتأثر بها، ولماذا لا يخبرك أحد بوجودها.</p></div></div></div>
+<div class="cbody"><div class="wrap">
+<section>
+  <h3 data-t="u1t">حين يحمل اللون المعلومة وحده</h3>
+  <div class="prose" data-t="u1p">
+    <p>يُستخدم اللون في التصميم حاملًا للمعلومة: أحمر للخطأ، وأخضر للنجاح، وخطوط ملوّنة تفرّق بين مسارات المترو. وهذا كله يفترض أن الجميع يرون الألوان بالطريقة نفسها.</p>
+    <p>لكن فئة من المستخدمين لا تميّز بعض الألوان، وأشهرها التقارب بين الأحمر والأخضر. وحين يعتمد التصميم على اللون وحده تختفي المعلومة عنهم: الخطأ لا يُقرأ خطأً، والخطّان في الخريطة يصيران خطًا واحدًا.</p>
+  </div>
+  <div class="call" data-t="u1c"><span class="big">70.69%</span>معدل إخفاق قاعدة تباين الألوان في الصفحات الرئيسية لـ 4,965 موقعًا في الدول العربية، بحسب دراسة مركز مدى «Arab Web Accessibility Study» للربع الرابع من 2024.</div>
+  <h4 style="margin-top:22px" data-t="u1h">المعلومة نفسها بطريقتين</h4>
+  <p class="sub" data-t="u1s">اختر «ديوتان» أو «رمادي» من شريط المحاكاة في الأعلى، ثم انظر أي اللوحتين تبقى مقروءة.</p>
+  <div class="ba">
+    <div class="fig"><header><span class="tag" data-t="u1bad">✕ قبل: اللون وحده</span></header><div class="b"><div class="rows">
+      <div class="row"><span class="d" style="background:#43A047"></span><span data-t="o1">طلب رقم 1042</span></div>
+      <div class="row"><span class="d" style="background:#E53935"></span><span data-t="o2">طلب رقم 1043</span></div>
+      <div class="row"><span class="d" style="background:#FB8C00"></span><span data-t="o3">طلب رقم 1044</span></div>
+      <div class="row"><span class="d" style="background:#43A047"></span><span data-t="o4">طلب رقم 1045</span></div>
+    </div></div></div>
+    <div class="fig"><header><span class="tag" data-t="u1good">✓ بعد: لون + شكل + كلمة</span></header><div class="b"><div class="rows">
+      <div class="row"><span class="m" style="background:#009E73">✓</span><span data-t="o1">طلب رقم 1042</span><span class="l" data-t="st1">مكتمل</span></div>
+      <div class="row"><span class="m" style="background:#D55E00">✕</span><span data-t="o2">طلب رقم 1043</span><span class="l" data-t="st2">مرفوض</span></div>
+      <div class="row"><span class="m" style="background:#E69F00">!</span><span data-t="o3">طلب رقم 1044</span><span class="l" data-t="st3">قيد المراجعة</span></div>
+      <div class="row"><span class="m" style="background:#009E73">✓</span><span data-t="o4">طلب رقم 1045</span><span class="l" data-t="st1">مكتمل</span></div>
+    </div></div></div>
+  </div>
+</section>
+<section>
+  <h3 data-t="u2t">من نصمّم لهم</h3>
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card" data-t="u2a"><h4>بروتان <span class="ltr">P</span> · الأحمر</h4><p>ضعف أو غياب استقبال الأحمر. يبدو الأحمر الداكن قريبًا من الأسود، فيتشابه النص الأحمر والنص الأسود.</p></div>
+    <div class="card" data-t="u2b"><h4>ديوتان <span class="ltr">D</span> · الأخضر</h4><p>الأكثر شيوعًا. يشترك مع البروتان في صعوبة التمييز بين الأحمر والأخضر والبني.</p></div>
+    <div class="card" data-t="u2c"><h4>تريتان <span class="ltr">T</span> · الأزرق</h4><p>نادر جدًا ويصيب الجنسين بالتساوي. يتقارب فيه الأزرق والأخضر، والأصفر والوردي.</p></div>
+  </div>
+  <div class="tw" role="region" tabindex="0" aria-label="جدول الانتشار" data-ta="prevA"><table data-t="prevT">
+    <thead><tr><th>المجتمع</th><th>الذكور</th><th>الإناث</th></tr></thead>
+    <tbody>
+      <tr><td>أوروبا وأمريكا (أحمر–أخضر)</td><td class="ltr">≈ 8%</td><td class="ltr">≈ 0.4%</td></tr>
+      <tr><td>اليابان</td><td class="ltr">≈ 5%</td><td class="ltr">≈ 0.2%</td></tr>
+      <tr><td>السعودية — مسح عشوائي لطلبة المدارس (2008)</td><td class="ltr">5.85%</td><td class="ltr">0.75%</td></tr>
+      <tr><td>السعودية — المدينة المنورة، طلاب ثانوي</td><td class="ltr">3.3%</td><td>—</td></tr>
+      <tr><td>السعودية — الطائف، طلبة ثانوي</td><td class="ltr">4.2%</td><td class="ltr">0.6%</td></tr>
+    </tbody></table></div>
+  <p class="note" data-t="u2n">بصياغة تقريبية: واحد من كل 20 إلى 30 رجلًا في السعودية. الدراسات المحلية أُجريت على عيّنات مدرسية وجامعية باختبار إيشيهارا، لا على مسوح وطنية، فتُقرأ مؤشرًا لا رقمًا قاطعًا.</p>
+  <h4 style="margin-top:24px" data-t="u2h">وأكثرهم لا يعرفون</h4>
+  <div class="grid g3">
+    <div class="card" data-t="u2d"><span class="big">87%</span><p>من المصابين بين 1,115 طالب طب في جامعة سعودية (الدمام) لم يكونوا يعلمون بحالتهم.</p></div>
+    <div class="card" data-t="u2e"><span class="big">74%</span><p>من المصابين في عيّنة ممثِّلة للبالغين في كوريا الجنوبية لم يكونوا يعلمون.</p></div>
+    <div class="card" data-t="u2f"><span class="big">20–30%</span><p>تقدير مراجعة سريرية (Cole, 2007) لنسبة البالغين المصابين غير المدركين لحالتهم.</p></div>
+  </div>
+  <p class="note" data-t="u2m">للمصمم معنيان: المستخدم لن يخبرك لأنه غالبًا لا يعلم، وأنت نفسك قد تكون منهم.</p>
+</section>
+</div></div></div>
+
+<!-- ============ 2 ============ -->
+<div class="chap c2" id="experience">
+<div class="chead"><div class="wrap"><span class="num">2</span><div><h2 data-t="c2t">جرّب</h2><p data-t="c2s">شاهد الصفحة بعيون أخرى، ثم افحص رؤيتك أنت.</p></div></div></div>
+<div class="cbody"><div class="wrap">
+<section>
+  <h3 data-t="e1t">محاكي الرؤية</h3>
+  <div class="prose" data-t="e1p">
+    <p>شريط «محاكاة الرؤية» في أعلى الصفحة يعيد تلوين الدليل كله: اللوحات والأمثلة والجداول وخلفيات الفصول. جرّبه وأنت تقرأ بقية الفصول.</p>
+    <p>وضع «رمادي» اختبار سريع لأي تصميم: إن لم تُفهم المعلومة بلا لون فهي معتمدة على اللون وحده.</p>
+  </div>
+  <p class="note" data-t="e1n">المحاكاة تقريبية. تعتمد مصفوفات Machado وزملائه (2009) للحالات الشديدة، بينما أغلب الحالات جزئية وتتفاوت بين شخص وآخر، والشاشات نفسها تختلف. هي أداة لكشف المشكلات لا بديل عن مراجعة يجريها أشخاص من ذوي الاضطراب.</p>
+</section>
+<section>
+  <h3 data-t="e2t">فحص استرشادي لرؤيتك اللونية</h3>
+  <div class="card" style="margin-bottom:18px" data-t="e2pre"><h4>قبل أن تبدأ</h4><ul class="cl">
+    <li>اجلس في إضاءة جيدة وارفع سطوع الشاشة.</li>
+    <li>أوقف الوضع الليلي ومرشّحات الضوء الأزرق وأي تطبيق يغيّر ألوان الشاشة.</li>
+    <li>انزع النظارات الملوّنة. لا يوجد وقت محدد للإجابة.</li></ul></div>
+  <div class="cvt">
+    <canvas id="plate" width="330" height="330" role="img" aria-label="لوحة نقطية ملوّنة يختبئ فيها رقم" data-ta="plateA"></canvas>
+    <div class="cvt-side">
+      <div class="prog" id="cvt-prog"></div>
+      <p id="cvt-ask" style="font-size:.95rem"></p>
+      <div class="ansrow" id="cvt-row">
+        <input type="text" id="cvt-in" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="الرقم الذي تراه" data-ta="inA">
+        <button class="btn pri" id="cvt-ok" type="button" data-t="okB">تأكيد</button>
+        <button class="btn" id="cvt-no" type="button" data-t="noB">لا أرى رقمًا</button>
+      </div>
+      <div id="cvt-res" role="status" hidden></div>
+    </div>
+  </div>
+  <p class="note" data-t="e2n"><b>أداة توعوية وليست تشخيصًا طبيًا.</b> اللوحات مولّدة خصيصًا لهذا الدليل بمبدأ اللوحات شبه متساوية اللون: نقاط يختلف لونها دون سطوعها. وهي ليست لوحات إيشيهارا المحمية بالحقوق. الاختبارات على الشاشة قد تفرّق المصاب من غيره لكنها لا تحدد النمط ولا الشدة؛ التشخيص عند مختص بصريات أو طبيب عيون. لا تُحفظ إجاباتك ولا تُرسل إلى أي مكان.</p>
+</section>
+</div></div></div>
+
+<!-- ============ 3 ============ -->
+<div class="chap c3" id="choose">
+<div class="chead"><div class="wrap"><span class="num">3</span><div><h2 data-t="c3t">اختر الألوان</h2><p data-t="c3s">ثلاثة مبادئ ولوحتان جاهزتان، مع ما يراه كل نمط وما يصلح له كل لون.</p></div></div></div>
+<div class="cbody"><div class="wrap">
+<section>
+  <h3 data-t="p1t">مبادئ التصميم الشامل للألوان <span class="ltr">(CUD)</span></h3>
+  <p class="sub" data-t="p1s">وضعها ماساتاكا أوكابي وكي إيتو، وتعتمدها منظمة CUDO اليابانية.</p>
+  <div class="grid g2">
+    <div class="card" data-t="pc1"><h4>1 · ألوان يميّزها الجميع</h4><p>اختر تدرجات تتضح لأصحاب كل أنماط الرؤية، مع مراعاة الإضاءة وبيئة الاستخدام الفعلية.</p></div>
+    <div class="card" data-t="pc2"><h4>2 · لا لون بلا إشارة ثانية</h4><p>أضف إلى اختلاف اللون اختلافًا في الشكل أو الموضع أو نوع الخط أو نمط التعبئة.</p></div>
+    <div class="card" data-t="pc3"><h4>3 · سمِّ الألوان</h4><p>اكتب اسم اللون حيث يُتوقَّع أن يحتاج الناس إلى الإشارة إليه بالاسم.</p></div>
+    <div class="card" data-t="pc4"><h4>+1 · تصميم جميل</h4><p>النفاذية معيار من معايير الجودة، لا بديل عن الجمال.</p></div>
+  </div>
+</section>
+<section>
+  <h3 data-t="o1t">لوحة <span class="ltr">Okabe–Ito</span> — للرسوم البيانية</h3>
+  <p class="sub" data-t="o1s">ثمانية ألوان وُضعت عام 2002 لتبقى قابلة للتمييز عند أنماط الرؤية المختلفة. كل بطاقة تعرض اللون، وكيف يظهر لكل نمط (<span class="ltr">P · D · T</span>)، وتباينه على الأبيض والأسود.</p>
+  <div class="swg" id="oi"></div>
+  <h4 style="margin-top:24px" data-t="o1h">أي لون نصٍّ فوق أي تعبئة؟</h4>
+  <div class="tw" role="region" tabindex="0" aria-label="قاعدة النص فوق التعبئات" data-ta="ruleA"><table id="oi-rule"></table></div>
+  <p class="note" data-t="o1n">القاعدة المختصرة: الأزرق وحده يصلح نصًا على خلفية بيضاء. بقية الألوان تعبئات يُكتب فوقها بالأسود، والأصفر والبرتقالي والسماوي لا تصلح خطوطًا رفيعة على الأبيض.</p>
+</section>
+<section>
+  <h3 data-t="q1t">اللوحة الموصى بها من <span class="ltr">CUDO</span> — للواجهات واللافتات</h3>
+  <p class="sub" data-t="q1s">عشرون لونًا اختارتها لجنة يابانية واختُبرت مع مشاركين من ذوي الاضطراب. القيم هنا قيم الشاشة من الإصدار الرابع (2018)؛ للطباعة والدهان قيم أخرى في دليل اللجنة.</p>
+  <h4 data-t="q1a">ألوان التمييز — للعناصر الصغيرة: خطوط وأيقونات وعلامات</h4>
+  <div class="swg" id="acc" style="margin-bottom:22px"></div>
+  <h4 data-t="q1b">الألوان الأساسية — للمساحات الكبيرة فقط (ومنها خلفيات فصول هذا الدليل)</h4>
+  <div class="swg" id="base" style="margin-bottom:22px"></div>
+  <h4 data-t="q1c">الألوان المحايدة</h4>
+  <div class="swg" id="ach"></div>
+</section>
+<section>
+  <h3 data-t="r1t">لا توجد لوحة «آمنة» تمامًا</h3>
+  <p class="sub" data-t="r1s">هذه الأزواج حسبها الدليل آليًا: ألوان من اللوحتين تتقارب عند أحد الأنماط حسب المحاكاة. ولهذا يبقى المبدأ الثاني واجبًا حتى مع لوحة مدروسة.</p>
+  <h4 data-t="r1a">داخل <span class="ltr">Okabe–Ito</span></h4>
+  <div class="pairs" id="p-oi" style="margin-bottom:18px"></div>
+  <h4 data-t="r1b">داخل ألوان التمييز في <span class="ltr">CUDO</span></h4>
+  <div class="pairs" id="p-cu" style="margin-bottom:18px"></div>
+  <div class="card" data-t="r1c"><h4>قواعد عملية من الأدلة البلدية اليابانية</h4><ul class="cl">
+    <li>قابِل الفاتح بالداكن، ولا تجمع لونين باهتين معًا.</li>
+    <li>الأحمر الداكن يختلط بالأسود والبني؛ استخدم الزنجفري أو البرتقالي بدله.</li>
+    <li>لا تستخدم الأصفر ولا السماوي للخطوط الرفيعة أو النص الصغير.</li>
+    <li>تجنّب: أحمر/أخضر، أخضر/بني، أزرق/بنفسجي، وردي/رمادي، أبيض/أصفر.</li></ul></div>
+</section>
+</div></div></div>
+
+<!-- ============ 4 ============ -->
+<div class="chap c4" id="apply">
+<div class="chead"><div class="wrap"><span class="num">4</span><div><h2 data-t="c4t">طبّق</h2><p data-t="c4s">خمسة أمثلة قبل وبعد. شغّل المحاكاة فوقها لترى الفرق.</p></div></div></div>
+<div class="cbody"><div class="wrap">
+<section>
+  <div class="ex"><h3 data-t="x1t">رسالة خطأ في نموذج</h3><p data-t="x1p">حدّ أحمر وحده لا يُرى عند كثيرين. الحل: أيقونة ونص يشرح الخطأ وشريط سميك عند بداية الحقل.</p>
+  <div class="ba">
+    <div class="fig"><header><span class="tag" data-t="bef">✕ قبل</span></header><div class="b">
+      <div class="ff"><span data-t="x1l1">رقم الجوال</span><div class="in" style="border-color:#E53935">05512</div></div>
+      <div class="ff"><span data-t="x1l2">البريد الإلكتروني</span><div class="in" style="border-color:#43A047">name@mail.com</div></div></div></div>
+    <div class="fig"><header><span class="tag" data-t="aft">✓ بعد</span></header><div class="b">
+      <div class="ff" style="border-inline-start:6px solid #D55E00;padding-inline-start:10px"><span data-t="x1l1">رقم الجوال</span><b style="font-size:.84rem" data-t="x1e">⚠ خطأ: الرقم ناقص، أدخل 10 أرقام</b><div class="in" style="border-color:#D55E00;border-width:3px">05512</div></div>
+      <div class="ff"><span data-t="x1l2">البريد الإلكتروني</span><div class="in">name@mail.com <span style="font-family:var(--body)" data-t="x1ok">✓ صحيح</span></div></div></div></div>
+  </div></div>
+
+  <div class="ex"><h3 data-t="x2t">رسم بياني بقراءة من اليمين إلى اليسار</h3><p data-t="x2p">بدل مفتاح ألوان منفصل: تسمية مباشرة عند نهاية كل خط (جهة اليسار، حيث تنتهي القراءة العربية)، مع نمط خط وعلامة مختلفين.</p>
+  <div class="ba">
+    <div class="fig"><header><span class="tag" data-t="bef">✕ قبل</span></header><div class="b">
+      <svg viewBox="0 0 320 190" width="100%" role="img" aria-label="رسم خطي بخط أحمر وخط أخضر ومفتاح ألوان" data-ta="x2a1">
+        <path d="M20 160H305M305 20V160" stroke="#000" fill="none"/>
+        <polyline points="300,102 242,78 185,84 128,54 70,36" fill="none" stroke="#E53935" stroke-width="3"/>
+        <polyline points="300,66 242,72 185,90 128,96 70,114" fill="none" stroke="#43A047" stroke-width="3"/>
+        <rect x="288" y="4" width="12" height="12" fill="#E53935"/><rect x="288" y="22" width="12" height="12" fill="#43A047"/>
+        <text x="282" y="15" font-size="11" text-anchor="end" data-t="lbS">المبيعات</text>
+        <text x="282" y="33" font-size="11" text-anchor="end" data-t="lbR">المرتجعات</text>
+        <text x="300" y="178" font-size="10" text-anchor="middle" data-t="mJ">يناير</text><text x="70" y="178" font-size="10" text-anchor="middle" data-t="mM">مايو</text>
+      </svg></div></div>
+    <div class="fig"><header><span class="tag" data-t="aft">✓ بعد</span></header><div class="b">
+      <svg viewBox="0 0 320 190" width="100%" role="img" aria-label="رسم خطي: المبيعات بخط أزرق متصل ودوائر، والمرتجعات بخط زنجفري متقطع ومثلثات" data-ta="x2a2">
+        <path d="M20 160H305M305 20V160" stroke="#000" fill="none"/>
+        <polyline points="300,102 242,78 185,84 128,54 70,36" fill="none" stroke="#0072B2" stroke-width="3"/>
+        <g fill="#0072B2"><circle cx="300" cy="102" r="5"/><circle cx="242" cy="78" r="5"/><circle cx="185" cy="84" r="5"/><circle cx="128" cy="54" r="5"/><circle cx="70" cy="36" r="5"/></g>
+        <polyline points="300,66 242,72 185,90 128,96 70,114" fill="none" stroke="#D55E00" stroke-width="3" stroke-dasharray="9 5"/>
+        <g fill="#D55E00" stroke="#000" stroke-width=".8"><path d="M300 59l7 12h-14z"/><path d="M242 65l7 12h-14z"/><path d="M185 83l7 12h-14z"/><path d="M128 89l7 12h-14z"/><path d="M70 107l7 12h-14z"/></g>
+        <text x="60" y="40" font-size="12" font-weight="700" text-anchor="end" data-t="lbS">المبيعات</text>
+        <text x="60" y="118" font-size="12" font-weight="700" text-anchor="end" data-t="lbR">المرتجعات</text>
+        <text x="300" y="178" font-size="10" text-anchor="middle" data-t="mJ">يناير</text><text x="70" y="178" font-size="10" text-anchor="middle" data-t="mM">مايو</text>
+      </svg></div></div>
+  </div></div>
+
+  <div class="ex"><h3 data-t="x3t">خريطة حرارية</h3><p data-t="x3p">تدرّج الأحمر–الأخضر ينهار عند البروتان والديوتان. تدرّج لون واحد من الفاتح إلى الداكن يبقى مقروءًا حتى بالرمادي، والأرقام داخل الخلايا تغني عن اللون.</p>
+  <div class="ba">
+    <div class="fig"><header><span class="tag" data-t="bef">✕ قبل</span></header><div class="b"><table class="hm" id="hm-a"></table></div></div>
+    <div class="fig"><header><span class="tag" data-t="aft">✓ بعد</span></header><div class="b"><table class="hm" id="hm-b"></table><p style="font-size:.74rem;margin-top:6px" data-t="x3n">عدد الزيارات بالمئات · الأغمق أكثر</p></div></div>
+  </div></div>
+
+  <div class="ex"><h3 data-t="x4t">مخطط مسارات نقل</h3><p data-t="x4p">مخطط توضيحي عام. المسار يُعرَّف برقمه ونمط خطه مع لونه، فيبقى مميَّزًا لو تشابهت الألوان.</p>
+  <div class="ba">
+    <div class="fig"><header><span class="tag" data-t="bef">✕ قبل</span></header><div class="b">
+      <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="ثلاثة مسارات تُميَّز بالألوان فقط" data-ta="x4a1">
+        <polyline points="15,40 120,40 200,110 305,110" fill="none" stroke="#E53935" stroke-width="7"/>
+        <polyline points="15,130 110,130 190,50 305,50" fill="none" stroke="#43A047" stroke-width="7"/>
+        <polyline points="160,10 160,160" fill="none" stroke="#8D6E63" stroke-width="7"/>
+        <g fill="#fff" stroke="#000" stroke-width="2"><circle cx="160" cy="80" r="7"/><circle cx="60" cy="40" r="5"/><circle cx="60" cy="130" r="5"/><circle cx="260" cy="110" r="5"/><circle cx="260" cy="50" r="5"/></g>
+      </svg></div></div>
+    <div class="fig"><header><span class="tag" data-t="aft">✓ بعد</span></header><div class="b">
+      <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="ثلاثة مسارات مرقّمة بأنماط خطوط مختلفة" data-ta="x4a2">
+        <polyline points="28,40 120,40 200,110 292,110" fill="none" stroke="#0072B2" stroke-width="7"/>
+        <polyline points="28,130 110,130 190,50 292,50" fill="none" stroke="#D55E00" stroke-width="7" stroke-dasharray="14 6"/>
+        <polyline points="160,24 160,146" fill="none" stroke="#000" stroke-width="7" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <g fill="#fff" stroke="#000" stroke-width="2"><circle cx="160" cy="80" r="7"/><circle cx="70" cy="40" r="5"/><circle cx="70" cy="130" r="5"/><circle cx="250" cy="110" r="5"/><circle cx="250" cy="50" r="5"/></g>
+        <g font-size="12" font-weight="700" text-anchor="middle" font-family="monospace">
+          <g fill="#fff" stroke="#000" stroke-width="2"><circle cx="16" cy="40" r="11"/><circle cx="304" cy="110" r="11"/><circle cx="16" cy="130" r="11"/><circle cx="304" cy="50" r="11"/><circle cx="160" cy="13" r="11"/><circle cx="160" cy="157" r="11"/></g>
+          <text x="16" y="44">1</text><text x="304" y="114">1</text><text x="16" y="134">2</text><text x="304" y="54">2</text><text x="160" y="17">3</text><text x="160" y="161">3</text></g>
+      </svg></div></div>
+  </div></div>
+
+  <div class="ex" style="margin-bottom:0"><h3 data-t="x5t">الروابط داخل النص</h3><p data-t="x5p">رابط يُميَّز بلونه فقط يذوب في الفقرة. التسطير إشارة ثانية لا تعتمد على اللون.</p>
+  <div class="ba">
+    <div class="fig"><header><span class="tag" data-t="bef">✕ قبل</span></header><div class="b"><p style="font-size:.92rem" data-t="x5a">للاستفسار راجع <span style="color:#C62828">صفحة الأسئلة الشائعة</span> أو تواصل مع الدعم خلال أوقات العمل.</p></div></div>
+    <div class="fig"><header><span class="tag" data-t="aft">✓ بعد</span></header><div class="b"><p style="font-size:.92rem" data-t="x5b">للاستفسار راجع <span style="color:#0072B2;text-decoration:underline;text-underline-offset:3px;font-weight:600">صفحة الأسئلة الشائعة</span> أو تواصل مع الدعم خلال أوقات العمل.</p></div></div>
+  </div></div>
+</section>
+</div></div></div>
+
+<!-- ============ 5 ============ -->
+<div class="chap c5" id="check">
+<div class="chead"><div class="wrap"><span class="num">5</span><div><h2 data-t="c5t">تحقّق</h2><p data-t="c5s">قِس التباين، وراجع القائمة، واعرف أين تجد ما لم يتسع له هذا الدليل.</p></div></div></div>
+<div class="cbody"><div class="wrap">
+<section>
+  <h3 data-t="k1t">فاحص التباين</h3>
+  <p class="sub" data-t="k1s">اختر لون النص ولون الخلفية، وسيخبرك الفاحص هل يُقرأ النص، ولأي استخدام يصلح، وما البديل إن لم يصلح.</p>
+  <div class="tool">
+    <div>
+      <div class="field"><label for="fg-t" data-t="fgL">لون النص</label>
+        <div class="inp"><input type="color" id="fg-c" value="#0072B2" aria-label="منتقي لون النص" data-ta="fgP"><input type="text" id="fg-t" value="#0072B2" spellcheck="false"></div>
+        <select id="fg-s" aria-label="لون النص من اللوحتين" data-ta="fgS"></select></div>
+      <div class="field"><label for="bg-t" data-t="bgL">لون الخلفية</label>
+        <div class="inp"><input type="color" id="bg-c" value="#FFFFFF" aria-label="منتقي لون الخلفية" data-ta="bgP"><input type="text" id="bg-t" value="#FFFFFF" spellcheck="false"></div>
+        <select id="bg-s" aria-label="لون الخلفية من اللوحتين" data-ta="bgS"></select></div>
+      <button class="btn" type="button" id="swap" data-t="swapB">⇅ بدّل اللونين</button>
+    <div class="card how" data-t="k1how"><h4>كيف تقرأ النتيجة؟</h4><ul class="cl">
+        <li><b>النسبة</b> تقارن سطوع اللونين. <span class="ltr">1:1</span> لونان بالسطوع نفسه لا يُقرأ أحدهما فوق الآخر، و<span class="ltr">21:1</span> أسود على أبيض، أعلى ما يمكن. كلما كبر الرقم الأول سهلت القراءة.</li>
+        <li><b>الحد الأدنى</b> يتغير بحسب العنصر: <span class="ltr">4.5:1</span> للنص العادي، و<span class="ltr">3:1</span> للنص كبير الحجم (18 نقطة فأكبر، أو 14 نقطة عريضة؛ نحو 24px و19px) ولمكوّنات واجهة المستخدِم والعناصر التخطيطية.</li>
+        <li><b>AA</b> مستوى التطابق الذي تطلبه هيئة الحكومة الرقمية. <b>AAA</b> المستوى الأعلى، وهو اختياري.</li></ul></div>
+    </div>
+    <div>
+      <div class="prev" id="prev"><span class="lg" data-t="pvL">عنوان بنص كبير</span><span class="smt" data-t="pvS">ونص عادي بحجم الفقرة، وهو الأصعب في اختبار التباين.</span></div>
+      <div class="score"><span class="ratio" id="ratio"></span><span class="vtxt" id="vtxt" aria-live="polite"></span></div>
+      <div class="meter" aria-hidden="true">
+        <div class="mtrack"><div data-t="z1">لا يصلح</div><div data-t="z2">كبير الحجم</div><div>AA</div><div>AAA</div><span class="mptr" id="mptr"></span></div>
+        <div class="mlab"><span style="inset-inline-start:0">1:1</span><span style="inset-inline-start:36.1%">3:1</span><span style="inset-inline-start:49.4%">4.5:1</span><span style="inset-inline-start:63.9%">7:1</span><span style="inset-inline-start:100%">21:1</span></div>
+      </div>
+      <div class="tw"><table style="min-width:0" id="res"></table></div>
+      <div class="sugg" id="sugg"></div>
+    </div>
+  </div>
+  <h4 style="margin-top:24px" data-t="k1v">هل يبقى الزوج مقروءًا عند ذوي الاضطراب؟</h4>
+  <div class="tw" role="region" tabindex="0" aria-label="التباين لكل نمط رؤية" data-ta="byvA"><table id="byv"></table></div>
+  <p class="note" data-t="k1vn">التباين يقيس السطوع فقط، فيتغير قليلًا بين الأنماط. وقد ينجح زوج في التباين ويبقى لوناه متشابهين عند أحد الأنماط؛ لهذا لا يكفي التباين وحده للتمييز بين لونين يحملان معنيين مختلفين.</p>
+</section>
+<section>
+  <h3 data-t="l1t">قائمة مراجعة قبل التسليم</h3>
+  <ul class="chk">
+    <li><label for="k1"><input type="checkbox" id="k1"><span data-t="ck1">كل معلومة يحملها اللون لها إشارة ثانية: أيقونة أو نص أو نمط أو موضع (معيار 1.4.1).</span></label></li>
+    <li><label for="k2"><input type="checkbox" id="k2"><span data-t="ck2">التصميم مفهوم في وضع «رمادي».</span></label></li>
+    <li><label for="k3"><input type="checkbox" id="k3"><span data-t="ck3">النص العادي يحقق 4.5:1، والنص كبير الحجم 3:1 (معيار 1.4.3).</span></label></li>
+    <li><label for="k4"><input type="checkbox" id="k4"><span data-t="ck4">حدود مكوّنات واجهة المستخدِم والأيقونات والعناصر التخطيطية تحقق 3:1 (معيار 1.4.11).</span></label></li>
+    <li><label for="k5"><input type="checkbox" id="k5"><span data-t="ck5">لا أزواج أحمر/أخضر أو أخضر/بني أو أزرق/بنفسجي بلا تمييز إضافي.</span></label></li>
+    <li><label for="k6"><input type="checkbox" id="k6"><span data-t="ck6">الرسوم البيانية بتسميات مباشرة وأنماط خطوط مختلفة.</span></label></li>
+    <li><label for="k7"><input type="checkbox" id="k7"><span data-t="ck7">الروابط داخل النص مسطَّرة.</span></label></li>
+    <li><label for="k8"><input type="checkbox" id="k8"><span data-t="ck8">رسائل الخطأ والنجاح تُقرأ نصًا.</span></label></li>
+    <li><label for="k9"><input type="checkbox" id="k9"><span data-t="ck9">أسماء الألوان مكتوبة حيث يحتاج المستخدم ذكرها.</span></label></li>
+    <li><label for="k10"><input type="checkbox" id="k10"><span data-t="ck10">راجع التصميمَ شخص من ذوي اضطراب الرؤية اللونية إن أمكن.</span></label></li>
+  </ul>
+</section>
+<section>
+  <h3 data-t="m1t">مصادر مرخَّصة تستحق الرجوع إليها</h3>
+  <p class="sub" data-t="m1s">أنظمة مفيدة لم تُدرج في هذا الدليل لأن حقوقها محفوظة. يذكرها الدليل ويحيل إليها دون أن ينسخ رموزها أو لوحاتها أو صفحاتها.</p>
+  <div class="licg">
+    <div class="card lic" data-t="m1a"><h4>ColorADD <span class="badge">مرخَّص</span></h4>
+      <p>نظام رموز هندسية بسيطة يمثّل كل لون بشكل، وتُركَّب الرموز كما تُمزج الألوان، فيتعرّف المستخدم على اللون دون أن يراه. طوّره المصمم البرتغالي ميغيل نيفا.</p>
+      <dl><dt>متى تحتاجه</dt><dd>حين يجب أن يُعرف اللون نفسه باسمه: منتجات وملابس وألعاب ولافتات وخرائط.</dd>
+      <dt>لماذا ليس هنا</dt><dd>استخدامه في المنتجات والمنشورات يتطلب ترخيصًا من الجهة المالكة.</dd>
+      <dt>أين تجده</dt><dd><a href="https://www.coloradd.net" lang="en">coloradd.net</a></dd></dl></div>
+    <div class="card lic" data-t="m1b"><h4>لوحات إيشيهارا <span class="badge">محمية</span></h4>
+      <p>الاختبار السريري المعتمد لفحص اضطراب الأحمر–الأخضر، بلوحات نقطية مطبوعة تُقرأ في ضوء النهار.</p>
+      <dl><dt>متى تحتاجه</dt><dd>حين يريد شخص تشخيصًا فعليًا بعد الفحص الاسترشادي في الفصل الثاني.</dd>
+      <dt>لماذا ليس هنا</dt><dd>حقوق اللوحات مملوكة لمؤسسة إيشينكاي، وصورها المنشورة على الإنترنت غالبًا غير دقيقة الألوان.</dd>
+      <dt>أين تجده</dt><dd>عند مختص البصريات أو طبيب العيون.</dd></dl></div>
+    <div class="card lic" data-t="m1c"><h4>دليل CUDO الكامل وشارة CUD <span class="badge">للرجوع فقط</span></h4>
+      <p>دليل اللجنة اليابانية فيه قيم الطباعة والدهان لكل لون، وتركيبات موصى بها، وجداول الأزواج المتشابهة. والشارة شهادة تمنحها المنظمة لمنتج اجتاز فحصها.</p>
+      <dl><dt>متى تحتاجه</dt><dd>للطباعة واللافتات والعبوات، أو لاعتماد منتج رسميًا.</dd>
+      <dt>لماذا ليس هنا</dt><dd>قيم الألوان متاحة للاستخدام وهي في هذا الدليل، لكن صفحات الدليل وشارته لا يجوز نسخها.</dd>
+      <dt>أين تجده</dt><dd><a href="https://cudo.jp" lang="en">cudo.jp</a> · <a href="https://jfly.uni-koeln.de/colorset/" lang="en">jfly.uni-koeln.de/colorset</a></dd></dl></div>
+  </div>
+</section>
+<section>
+  <h3 data-t="s1t">متطلبات هيئة الحكومة الرقمية</h3>
+  <div class="prose" data-t="s1p">
+    <p>تحيل <b>هيئة الحكومة الرقمية</b> في سياستها لإمكانية الوصول الرقمي (<span class="ltr" lang="en">Digital Accessibility Policy</span>) إلى معايير <span class="ltr">WCAG</span> بمستوى التطابق <span class="ltr">AA</span>، ونشرت دليل «إمكانية الوصول لمحتوى المواقع الحكومية الإلكترونية». ونظام التصميم الوطني «كود المنصات» الذي أطلقته الهيئة في نوفمبر 2024 يعتمد خط <span class="ltr">IBM Plex Sans Arabic</span> المستخدم في هذا الدليل.</p>
+    <p>ألوان الحالة في أي نظام تصميم — أخضر للنجاح وأحمر للخطأ — هي الزوج الذي يتشابه عند البروتان والديوتان. فتطبيق المبدأ الثاني عليها (أيقونة ونص مع اللون) هو ما يضيفه هذا الدليل فوق المعيار.</p>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card" data-t="sc1"><h4><span class="ltr">1.4.1</span> استخدام اللون <span class="badge">A</span></h4><p>«لا يستعمل اللون كوسيلة وحيدة لتوفير معلومة أو التنبيه إلى حدث أو طلب إجابة أو إبراز عنصر معين.»</p><p class="dz"><b>في التصميم:</b> حالة الطلب، ورسالة الخطأ، والرابط داخل النص، ومفتاح الرسم البياني، كلها تحتاج إشارة ثانية غير اللون.</p></div>
+    <div class="card" data-t="sc2"><h4><span class="ltr">1.4.3</span> التباين (الحد الأدنى) <span class="badge">AA</span></h4><p>نسبة تباين النص وصور النص لا تقل عن <span class="ltr">4.5:1</span>، ويكفي <span class="ltr">3:1</span> للنص كبير الحجم.</p><p class="dz"><b>في التصميم:</b> لون الخط مقابل لون الخلفية في الفقرات والعناوين ونصوص الأزرار.</p></div>
+    <div class="card" data-t="sc3"><h4><span class="ltr">1.4.11</span> التباين غير النصي <span class="badge">AA</span></h4><p>نسبة تباين لا تقل عن <span class="ltr">3:1</span> بين مكوّنات واجهة المستخدِم والعناصر التخطيطية وما يجاورها من ألوان.</p><p class="dz"><b>في التصميم:</b> حدود حقول الإدخال (Stroke)، والأيقونات، وحدود الأزرار غير المعبّأة، وخطوط الرسوم البيانية وأعمدتها.</p></div>
+    <div class="card" data-t="sc4"><h4><span class="ltr">2.4.7</span> ظهور المؤشر <span class="badge">AA</span></h4><p>كل واجهة تُستخدم بلوحة المفاتيح لها وضع يكون فيه مؤشر لوحة المفاتيح مرئيًا.</p><p class="dz"><b>في التصميم:</b> إطار التركيز (Focus ring) الذي يحيط بالزر أو الحقل عند التنقل بمفتاح Tab؛ يُصمَّم بتباين واضح ولا يُحذف.</p></div>
+  </div>
+  <p class="note" data-t="s1n">أسماء معايير النجاح ونصوصها من الترجمة العربية الرسمية لـ <span class="ltr">WCAG 2.1</span> المعتمدة من W3C. لم تصدر بعدُ ترجمة عربية معتمدة لإصدار 2.2، والمعايير الأربعة هنا موجودة فيه بالنص نفسه.</p>
+</section>
+<section>
+  <h3 data-t="y1t">ألوان هذا الدليل نفسه</h3>
+  <p class="sub" data-t="y1s">الدليل يطبّق ما يشرحه: كل لون في واجهته من إحدى اللوحتين، ونسبته مقيسة. القيم للوضع الفاتح؛ في الداكن يحل الأزرق السماوي <code>#56B4E9</code> محل الأزرق.</p>
+  <div class="tw" role="region" tabindex="0" aria-label="ألوان الدليل" data-ta="sysA"><table id="sys"></table></div>
+</section>
+</div></div></div>
+
+<footer><div class="wrap">
+  <h3 style="font-size:1rem" data-t="refT">المراجع</h3>
+  <ul class="cl" data-t="refL">
+    <li>Okabe, M. &amp; Ito, K. (2002/2008). Color Universal Design (CUD). <a href="https://jfly.uni-koeln.de/color/">jfly.uni-koeln.de/color</a></li>
+    <li>لجنة اللوحة الموصى بها للتصميم الشامل للألوان، الإصدار 4 (2018). <a href="https://jfly.uni-koeln.de/colorset/">jfly.uni-koeln.de/colorset</a> · <a href="https://cudo.jp">cudo.jp</a></li>
+    <li>W3C. إرشادات WCAG — <a href="https://www.w3.org/Translations/WCAG21-ar/">الترجمة العربية الرسمية للإصدار 2.1</a></li>
+    <li>هيئة الحكومة الرقمية. <a href="https://dga.gov.sa/en/digital-accessibility-policy" lang="en">Digital Accessibility Policy</a></li>
+    <li>مركز مدى (قطر). <span lang="en">Arab Web Accessibility Study, Q4 2024</span>. <a href="https://mada.org.qa">mada.org.qa</a></li>
+    <li>Machado, G., Oliveira, M. &amp; Fernandes, L. (2009). A physiologically-based model for simulation of color vision deficiency. IEEE TVCG 15(6).</li>
+    <li>Birch, J. (2012). JOSA A 29(3) · Oriowo &amp; Alotaibi (2008). S Afr Optom 67(2) · Cole, B. (2007). Clin Exp Optom 90(3) · J Family Community Med (2021) 28(3).</li>
+    <li>بلدية كاواساكي. دليل الألوان الشامل للوثائق الرسمية.</li>
+  </ul>
+  <p style="margin-top:14px" data-t="refN">عيّنات الألوان مرسومة من القيم المنشورة. لم يُنسخ أي ملف أو شعار أو رمز أو لوحة اختبار من مصادرها.</p>
+  <div class="credit" data-t="cred">
+    <div><small>إعداد</small><b>الباحثة ابتهال بنت إبراهيم راشد</b><span>ماجستير تصميم · جامعة جدة</span></div>
+    <div><small>إشراف</small><b>د. عصام العسيري</b><span>أستاذ مساعد في جامعة جدة</span></div>
+    <p>© 2026 ابتهال بنت إبراهيم راشد · جميع الحقوق محفوظة</p>
+  </div>
+</div></footer>
+</div></main>
+
+<script>
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+/* ---------- English text for static elements (Arabic is the page's own markup) ---------- */
+var EN={
+skip:"Skip to content",brand:"Color Guide",simL:"Simulate vision:",vn:"Normal",vp:"Protan",vd:"Deutan",vt:"Tritan",vg:"Greyscale",simOff:"Turn off simulation",
+thAuto:"Auto",n1:"Understand",n2:"Experience",n3:"Choose",n4:"Apply",n5:"Check",
+heroK:"A designer's reference · built on WCAG and Color Universal Design",
+heroT:"Color Guide for People with Color Vision Deficiency",
+heroL:"How to design with color so the information reaches everyone who sees it: tested palettes, measurable contrast, and rules that stop color from carrying information alone.",
+c1t:"Understand",c1s:"What the problem is, who it affects, and why nobody tells you it exists.",
+u1t:"When color carries the information alone",
+u1p:"<p>Design uses color to carry information: red for errors, green for success, colored lines to tell metro routes apart. All of it assumes everyone sees color the same way.</p><p>But some users cannot tell certain colors apart, most often red and green. When a design relies on color alone, the information disappears for them: an error no longer reads as an error, and two lines on a map become one.</p>",
+u1c:"<span class='big'>70.69%</span>Failure rate of the color-contrast rule on the homepages of 4,965 websites in Arab countries, in Mada Center's Arab Web Accessibility Study, Q4 2024.",
+u1h:"The same information, two ways",u1s:"Pick “Deutan” or “Greyscale” in the simulation bar above, then see which panel stays readable.",
+u1bad:"✕ Before: color only",u1good:"✓ After: color + shape + word",o1:"Order 1042",o2:"Order 1043",o3:"Order 1044",o4:"Order 1045",st1:"Complete",st2:"Rejected",st3:"In review",
+u2t:"Who we design for",
+u2a:"<h4>Protan <span class='ltr'>P</span> · red</h4><p>Weak or missing red sensitivity. Dark red looks close to black, so red text and black text look alike.</p>",
+u2b:"<h4>Deutan <span class='ltr'>D</span> · green</h4><p>The most common type. Like protans, has trouble telling red, green and brown apart.</p>",
+u2c:"<h4>Tritan <span class='ltr'>T</span> · blue</h4><p>Very rare and equally common in men and women. Blue and green converge, as do yellow and pink.</p>",
+prevT:"<thead><tr><th>Population</th><th>Men</th><th>Women</th></tr></thead><tbody><tr><td>Europe and North America (red–green)</td><td class='ltr'>≈ 8%</td><td class='ltr'>≈ 0.4%</td></tr><tr><td>Japan</td><td class='ltr'>≈ 5%</td><td class='ltr'>≈ 0.2%</td></tr><tr><td>Saudi Arabia — random school screening (2008)</td><td class='ltr'>5.85%</td><td class='ltr'>0.75%</td></tr><tr><td>Saudi Arabia — Madinah, secondary students</td><td class='ltr'>3.3%</td><td>—</td></tr><tr><td>Saudi Arabia — Taif, secondary students</td><td class='ltr'>4.2%</td><td class='ltr'>0.6%</td></tr></tbody>",
+u2n:"Roughly: one in every 20 to 30 men in Saudi Arabia. Local studies screened school and university samples with the Ishihara test, not national surveys, so read them as indicative.",
+u2h:"And most of them don't know",
+u2d:"<span class='big'>87%</span><p>of affected students among 1,115 medical students at a Saudi university (Dammam) did not know they had it.</p>",
+u2e:"<span class='big'>74%</span><p>of affected adults in a representative South Korean sample did not know.</p>",
+u2f:"<span class='big'>20–30%</span><p>a clinical review's estimate (Cole, 2007) of affected adults unaware of their condition.</p>",
+u2m:"For a designer this means two things: users won't tell you, because they often don't know, and you may be one of them.",
+c2t:"Experience",c2s:"See the page through other eyes, then check your own vision.",
+e1t:"Vision simulator",
+e1p:"<p>The “Simulate vision” bar at the top recolors the whole guide: palettes, examples, tables and chapter backgrounds. Keep it on while you read the other chapters.</p><p>Greyscale is a quick test for any design: if the information can't be understood without color, it relies on color alone.</p>",
+e1n:"The simulation is approximate. It uses the Machado et al. (2009) matrices for severe cases, while most real cases are partial and vary from person to person, and screens differ too. Use it to find problems, not as a substitute for review by people with color vision deficiency.",
+e2t:"An indicative check of your color vision",
+e2pre:"<h4>Before you start</h4><ul class='cl'><li>Sit in good light and raise screen brightness.</li><li>Turn off night mode, blue-light filters and any app that changes screen colors.</li><li>Take off tinted glasses. There is no time limit.</li></ul>",
+okB:"Confirm",noB:"I see no number",
+e2n:"<b>An awareness tool, not a medical diagnosis.</b> These plates were generated for this guide using the principle of pseudoisochromatic plates: dots that differ in hue but not in lightness. They are not the copyrighted Ishihara plates. On-screen tests can separate affected from unaffected people but cannot tell the type or severity; diagnosis belongs with an optometrist or ophthalmologist. Your answers are not saved or sent anywhere.",
+c3t:"Choose colors",c3s:"Three principles and two ready palettes, with what each vision type sees and what each color is fit for.",
+p1t:"Color Universal Design <span class='ltr'>(CUD)</span> principles",p1s:"Set out by Masataka Okabe and Kei Ito, and adopted by Japan's CUDO.",
+pc1:"<h4>1 · Colors everyone can tell apart</h4><p>Choose hues that stay distinct for every type of color vision, considering real lighting and the environment of use.</p>",
+pc2:"<h4>2 · Never color without a second cue</h4><p>Add a difference in shape, position, line type or fill pattern to the difference in color.</p>",
+pc3:"<h4>3 · Name the colors</h4><p>Write the color name wherever people are expected to refer to a color by name.</p>",
+pc4:"<h4>+1 · Beautiful design</h4><p>Accessibility is a measure of quality, not a substitute for beauty.</p>",
+o1t:"The <span class='ltr'>Okabe–Ito</span> palette — for charts",
+o1s:"Eight colors designed in 2002 to stay distinguishable across types of color vision. Each card shows the color, how it appears to each type (<span class='ltr'>P · D · T</span>), and its contrast on white and black.",
+o1h:"Which text color on which fill?",
+o1n:"In short: only blue works as text on white. The others are fills with black text on top, and yellow, orange and sky blue are unfit for thin lines on white.",
+q1t:"The <span class='ltr'>CUDO</span> recommended color set — for interfaces and signage",
+q1s:"Twenty colors chosen by a Japanese committee and tested with color-deficient participants. Values here are ver.4 (2018) screen values; print and paint values are in the committee's guidebook.",
+q1a:"Accent colors — for small elements: lines, icons, markers",q1b:"Base colors — for large areas only (including this guide's chapter backgrounds)",q1c:"Achromatic colors",
+r1t:"No palette is fully “safe”",r1s:"The guide computed these pairs automatically: colors from the two palettes that converge for one vision type under simulation. That's why principle 2 still applies, even with a carefully chosen palette.",
+r1a:"Within <span class='ltr'>Okabe–Ito</span>",r1b:"Within <span class='ltr'>CUDO</span> accent colors",
+r1c:"<h4>Practical rules from Japanese municipal guidelines</h4><ul class='cl'><li>Pair light with dark, and never put two pale colors together.</li><li>Dark red is confused with black and brown; use vermillion or orange instead.</li><li>Don't use yellow or sky blue for thin lines or small text.</li><li>Avoid: red/green, green/brown, blue/purple, pink/grey, white/yellow.</li></ul>",
+c4t:"Apply",c4s:"Five before-and-after examples. Turn on the simulation to see the difference.",
+x1t:"Form error message",x1p:"A red border alone goes unseen by many. The fix: an icon, text that explains the error, and a thick bar at the start of the field.",
+bef:"✕ Before",aft:"✓ After",x1l1:"Mobile number",x1l2:"Email",x1e:"⚠ Error: the number is too short, enter 10 digits",x1ok:"✓ Valid",
+x2t:"A right-to-left chart",x2p:"Instead of a separate color key: label each line directly at its end — the left side in Arabic charts, where reading finishes (the right side in English charts) — with a different line style and marker.",
+lbS:"Sales",lbR:"Returns",mJ:"Jan",mM:"May",
+x3t:"Heat map",x3p:"A red–green scale collapses for protans and deutans. A single-hue light-to-dark scale stays readable even in greyscale, and numbers in the cells make color unnecessary.",
+x3n:"Visits in hundreds · darker is more",
+x4t:"Transit line diagram",x4p:"A generic illustration. Each line is identified by its number and line pattern as well as its color, so it stays distinct when colors look alike.",
+x5t:"Links in text",x5p:"A link marked only by color melts into the paragraph. An underline is a second cue that doesn't depend on color.",
+x5a:"For questions see the <span style='color:#C62828'>FAQ page</span> or contact support during working hours.",
+x5b:"For questions see the <span style='color:#0072B2;text-decoration:underline;text-underline-offset:3px;font-weight:600'>FAQ page</span> or contact support during working hours.",
+c5t:"Check",c5s:"Measure contrast, run the checklist, and find what this guide couldn't include.",
+k1t:"Contrast checker",k1s:"Choose a text color and a background color. The checker tells you whether the text is readable, what it is fit for, and an alternative if it isn't.",
+fgL:"Text color",bgL:"Background color",swapB:"⇅ Swap colors",
+k1how:"<h4>How to read the result</h4><ul class='cl'><li><b>The ratio</b> compares the lightness of the two colors. <span class='ltr'>1:1</span> means equal lightness — one can't be read on the other — and <span class='ltr'>21:1</span> is black on white, the maximum. The bigger the first number, the easier to read.</li><li><b>The minimum</b> depends on the element: <span class='ltr'>4.5:1</span> for normal text, <span class='ltr'>3:1</span> for large-scale text (18pt and up, or 14pt bold; about 24px and 19px) and for user interface components and graphical objects.</li><li><b>AA</b> is the conformance level required by the Digital Government Authority. <b>AAA</b> is the highest level and optional.</li></ul>",
+pvL:"A large heading",pvS:"And normal paragraph-size text, the hardest case for contrast.",z1:"Not usable",z2:"Large-scale",
+k1v:"Does the pair stay readable for color-deficient viewers?",
+k1vn:"Contrast measures lightness only, so it changes a little between types. A pair can pass on contrast yet look alike in hue for one type; that's why contrast alone isn't enough to tell apart two colors that mean different things.",
+l1t:"Checklist before handoff",
+ck1:"Every piece of information carried by color has a second cue: icon, text, pattern or position (SC 1.4.1).",ck2:"The design is understandable in Greyscale.",ck3:"Normal text reaches 4.5:1 and large-scale text 3:1 (SC 1.4.3).",ck4:"User interface component borders, icons and graphical objects reach 3:1 (SC 1.4.11).",ck5:"No red/green, green/brown or blue/purple pairs without an extra distinction.",ck6:"Charts use direct labels and different line styles.",ck7:"Links in text are underlined.",ck8:"Error and success messages can be read as text.",ck9:"Color names are written wherever users need to mention them.",ck10:"If possible, a person with color vision deficiency has reviewed the design.",
+m1t:"Licensed resources worth knowing",m1s:"Useful systems left out of this guide because their rights are reserved. The guide names them and points to them without copying their symbols, plates or pages.",
+m1a:"<h4>ColorADD <span class='badge'>Licensed</span></h4><p>A code of simple geometric symbols that represents each color with a shape; symbols combine the way colors mix, so people can identify a color without seeing it. Created by Portuguese designer Miguel Neiva.</p><dl><dt>When you need it</dt><dd>When a color itself must be identifiable by name: products, clothing, games, signage and maps.</dd><dt>Why it isn't here</dt><dd>Using it in products and publications requires a license from its owner.</dd><dt>Where to find it</dt><dd><a href='https://www.coloradd.net'>coloradd.net</a></dd></dl>",
+m1b:"<h4>Ishihara plates <span class='badge'>Copyrighted</span></h4><p>The standard clinical test for red–green deficiency: printed dot plates read in daylight.</p><dl><dt>When you need it</dt><dd>When someone wants a real diagnosis after the indicative check in chapter 2.</dd><dt>Why it isn't here</dt><dd>The plates are copyrighted by the Isshinkai Foundation, and copies posted online are often color-inaccurate.</dd><dt>Where to find it</dt><dd>At an optometrist or ophthalmologist.</dd></dl>",
+m1c:"<h4>Full CUDO guidebook and CUD mark <span class='badge'>Reference only</span></h4><p>The Japanese committee's guidebook has print and paint values for each color, recommended combinations and tables of confusable pairs. The mark is a certificate CUDO grants to products that pass its review.</p><dl><dt>When you need it</dt><dd>For print, signage and packaging, or to certify a product.</dd><dt>Why it isn't here</dt><dd>The color values are free to use and are in this guide, but the guidebook's pages and the mark may not be copied.</dd><dt>Where to find it</dt><dd><a href='https://cudo.jp'>cudo.jp</a> · <a href='https://jfly.uni-koeln.de/colorset/'>jfly.uni-koeln.de/colorset</a></dd></dl>",
+s1t:"Digital Government Authority (DGA) requirements",
+s1p:"<p>Saudi Arabia's <b>Digital Government Authority</b> refers in its Digital Accessibility Policy to <span class='ltr'>WCAG</span> conformance level <span class='ltr'>AA</span>, and has published a guide on the accessibility of government website content. Platforms Code, the national design system the Authority launched in November 2024, uses <span class='ltr'>IBM Plex Sans Arabic</span>, the typeface of this guide.</p><p>Status colors in any design system — green for success, red for error — are exactly the pair that looks alike to protans and deutans. Applying principle 2 to them (an icon and text alongside the color) is what this guide adds on top of the standard.</p>",
+sc1:"<h4><span class='ltr'>1.4.1</span> Use of Color <span class='badge'>A</span></h4><p>“Color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element.”</p><p class='dz'><b>In design:</b> order status, error messages, links in text and chart keys all need a second cue besides color.</p>",
+sc2:"<h4><span class='ltr'>1.4.3</span> Contrast (Minimum) <span class='badge'>AA</span></h4><p>Text and images of text have a contrast ratio of at least <span class='ltr'>4.5:1</span>; large-scale text needs <span class='ltr'>3:1</span>.</p><p class='dz'><b>In design:</b> type color against background in paragraphs, headings and button labels.</p>",
+sc3:"<h4><span class='ltr'>1.4.11</span> Non-text Contrast <span class='badge'>AA</span></h4><p>User interface components and graphical objects have a contrast ratio of at least <span class='ltr'>3:1</span> against adjacent colors.</p><p class='dz'><b>In design:</b> input field strokes, icons, outlines of unfilled buttons, chart lines and bars.</p>",
+sc4:"<h4><span class='ltr'>2.4.7</span> Focus Visible <span class='badge'>AA</span></h4><p>Any keyboard-operable interface has a mode of operation where the keyboard focus indicator is visible.</p><p class='dz'><b>In design:</b> the focus ring around a button or field when tabbing; design it with clear contrast, never remove it.</p>",
+s1n:"Success criterion names and text follow the official W3C WCAG 2.1 wording. All four criteria appear unchanged in WCAG 2.2.",
+y1t:"This guide's own colors",y1s:"The guide practices what it teaches: every color in its interface comes from one of the two palettes, with a measured ratio. Values are for light mode; in dark mode sky blue <code>#56B4E9</code> replaces blue.",
+refT:"References",
+refL:"<li>Okabe, M. &amp; Ito, K. (2002/2008). Color Universal Design (CUD). <a href='https://jfly.uni-koeln.de/color/'>jfly.uni-koeln.de/color</a></li><li>CUD Recommended Color Set Production Committee, ver.4 (2018). <a href='https://jfly.uni-koeln.de/colorset/'>jfly.uni-koeln.de/colorset</a> · <a href='https://cudo.jp'>cudo.jp</a></li><li>W3C. Web Content Accessibility Guidelines — <a href='https://www.w3.org/Translations/WCAG21-ar/'>official Arabic translation of 2.1</a></li><li>Digital Government Authority (Saudi Arabia). <a href='https://dga.gov.sa/en/digital-accessibility-policy'>Digital Accessibility Policy</a></li><li>Mada Center. Arab Web Accessibility Study, Q4 2024. <a href='https://mada.org.qa'>mada.org.qa</a></li><li>Machado, G., Oliveira, M. &amp; Fernandes, L. (2009). A physiologically-based model for simulation of color vision deficiency. IEEE TVCG 15(6).</li><li>Birch, J. (2012). JOSA A 29(3) · Oriowo &amp; Alotaibi (2008). S Afr Optom 67(2) · Cole, B. (2007). Clin Exp Optom 90(3) · J Family Community Med (2021) 28(3).</li><li>Kawasaki City. Color universal design guideline for official documents.</li>",
+cred:"<div><small>PREPARED BY</small><b>Ibtihal Ibrahim Rashed, researcher</b><span>Master of Design · University of Jeddah</span></div><div><small>SUPERVISED BY</small><b>Dr. Essam Al-Asiri</b><span>Assistant Professor, University of Jeddah</span></div><p>© 2026 Ibtihal Ibrahim Rashed · All rights reserved</p>",
+refN:"Color swatches are drawn from published values. No file, logo, symbol or test plate was copied from these sources."};
+var ENA={simG:"Color vision simulation",thG:"Color mode",thL:"Light mode",thD:"Dark mode",thA:"Auto: follows your device",navL:"Guide chapters",prevA:"Prevalence table",plateA:"A colored dot plate with a hidden number",inA:"The number you see",ruleA:"Text color on fills",fgP:"Text color picker",fgS:"Text color from the palettes",bgP:"Background color picker",bgS:"Background color from the palettes",byvA:"Contrast for each vision type",sysA:"The guide's colors",
+x2a1:"Line chart with a red line, a green line and a color key",x2a2:"Line chart: sales as a solid blue line with circles, returns as a dashed vermillion line with triangles",x4a1:"Three routes distinguished by color only",x4a2:"Three numbered routes with different line patterns"};
+
+/* ---------- generated text ---------- */
+var G={
+ar:{vn:{n:"طبيعي",p:"بروتان (ضعف الأحمر)",d:"ديوتان (ضعف الأخضر)",t:"تريتان (ضعف الأزرق)",g:"تدرّج رمادي"},
+  useT:"✓ نص",useE:"⚠ نص كبير الحجم وعناصر غير نصية",useF:"✕ تعبئة فقط",onW:"على الأبيض",onB:"على الأسود",copy:"نسخ القيمة",copied:"✓ نُسخ",copyA:"نسخ",
+  ruleH:["التعبئة","نص أسود فوقها","نص أبيض فوقها","استخدامها على خلفية بيضاء"],near:"يتقاربان عند",nopair:"لا أزواج متقاربة تحت العتبة المستخدمة.",
+  days:["الأحد","الاثنين","الثلاثاء"],banner:"تشاهد الصفحة الآن بمحاكاة: ",approx:" — تقريبية",pick:"اختر من اللوحتين…",bad:"قيمة لون غير صحيحة — مثال: #0072B2",
+  v0:"✕ لا يصلح لأي نص ولا لحدود المكوّنات.",v1:"⚠ يصلح للنص كبير الحجم ولمكوّنات الواجهة والعناصر التخطيطية فقط، لا للنص العادي.",v2:"✓ يصلح للنص العادي بالمستوى المطلوب AA.",v3:"✓ ممتاز: يحقق أعلى مستوى AAA.",
+  resH:["الاستخدام","الحد الأدنى","النتيجة"],pass:"✓ ناجح",fail:"✕ غير ناجح",opt:"اختياري",
+  rows:[["نص عادي — AA","الفقرات وأي نص أصغر من الحجم الكبير · معيار 1.4.3"],["نص كبير الحجم — AA","18 نقطة فأكبر، أو 14 نقطة عريضة · معيار 1.4.3"],["مكوّنات واجهة المستخدِم والعناصر التخطيطية — AA","حدود الحقول والأزرار، الأيقونات، خطوط الرسوم · معيار 1.4.11"],["نص عادي — AAA","المستوى الأعلى · معيار 1.4.6"],["نص كبير الحجم — AAA","المستوى الأعلى · معيار 1.4.6"]],
+  s1:"اقتراح 1 — لونك نفسه بعد تعديل سطوعه حتى يبلغ 4.5:1:",s2:"اقتراح 2 — أقرب ألوان اللوحتين إلى لونك وتبلغ 4.5:1 على هذه الخلفية:",use:"استخدم ",
+  byvH:["نمط الرؤية","النص","الخلفية","النسبة","نص عادي AA"],
+  sysH:["الدور","اللون","على","المصدر","النسبة","أين"],
+  sys:[["النص الأساسي","CUDO أسود على أبيض","كل النصوص والعناوين"],["النص الثانوي","رمادي CUDO مُغمَّق","الشروح والملاحظات"],["النص الثانوي على خلفية الفصل","رمادي CUDO مُغمَّق","أفتح خلفية فصل (الفصل 5)"],["لون التفاعل","Okabe–Ito أزرق","الروابط والزر الرئيسي"],["نص الزر الرئيسي","CUDO أبيض","«تأكيد» في الفحص"],["حدود المكوّنات","رمادي CUDO مُغمَّق","حدود الحقول والأزرار"],["رأس الفصل 1","CUDO أزرق سماوي فاتح","نص أسود فوقه"],["رأس الفصل 2","CUDO بيج","نص أسود فوقه"],["رأس الفصل 3","CUDO أخضر فاتح","نص أسود فوقه"],["رأس الفصل 4","CUDO وردي فاتح","نص أسود فوقه"],["رأس الفصل 5","CUDO بنفسجي فاتح","نص أسود فوقه"],["علامة النجاح","Okabe–Ito أخضر مزرق","مربع ✓"],["علامة الخطأ","Okabe–Ito زنجفري","مربع ✕ وحد الخطأ"],["علامة التنبيه","Okabe–Ito برتقالي","مربع !"]],
+  plate:"اللوحة ",of:" من ",ctrl:" — لوحة ضابطة",askC:"لوحة ضابطة يقرؤها الجميع. ما الرقم الذي تراه؟",ask:"ما الرقم الذي تراه داخل الدائرة؟",
+  r0t:"؟ غير حاسم — أعد المحاولة",r0:"اللوحة الضابطة يقرؤها أصحاب كل أنماط الرؤية لأن رقمها يفترق عن أرضيته بالسطوع. تعذُّر قراءتها يشير غالبًا إلى مشكلة في الشاشة أو الإضاءة لا في الرؤية.",
+  r1t:"✓ لا مؤشرات واضحة",r1:"قرأت أغلب اللوحات التي تعتمد على فرق اللون وحده. هذا لا ينفي ضعفًا طفيفًا لا تكشفه لوحات قليلة على شاشة.",
+  r2t:"؟ غير حاسم",r2:"قرأت بعض اللوحات دون بعض. قد يكون السبب ضعفًا جزئيًا أو ظروف العرض. أعد المحاولة في إضاءة أفضل، أو افحص عند مختص بصريات.",
+  r3t:"! مؤشر محتمل على اضطراب في تمييز الأحمر والأخضر",r3:"لم تُقرأ أغلب اللوحات اللونية بينما قُرئت اللوحة الضابطة. هذه ليست تشخيصًا؛ الفحص عند مختص بصريات أو طبيب عيون بسيط وسريع.",
+  read:function(n){return"قرأت "+n+" من 5 لوحات لونية."},again:"إعادة الفحص",langB:"E",langL:"en",langT:"English",thP:"الوضع اللوني: ",thN:{auto:"تلقائي (يتبع إعداد جهازك)",light:"فاتح",dark:"داكن"},thH:". اضغط للتبديل"},
+en:{vn:{n:"Normal",p:"Protan (weak red)",d:"Deutan (weak green)",t:"Tritan (weak blue)",g:"Greyscale"},
+  useT:"✓ Text",useE:"⚠ Large-scale text & non-text",useF:"✕ Fill only",onW:"On white",onB:"On black",copy:"Copy value",copied:"✓ Copied",copyA:"Copy",
+  ruleH:["Fill","Black text on it","White text on it","Use on a white background"],near:"Converge for",nopair:"No converging pairs below the threshold used.",
+  days:["Sun","Mon","Tue"],banner:"You are viewing the page simulated as: ",approx:" — approximate",pick:"Pick from the palettes…",bad:"Invalid color value — example: #0072B2",
+  v0:"✕ Not usable for any text or component border.",v1:"⚠ Fit for large-scale text, UI components and graphical objects only, not normal text.",v2:"✓ Fit for normal text at the required AA level.",v3:"✓ Excellent: reaches the highest level, AAA.",
+  resH:["Use","Minimum","Result"],pass:"✓ Pass",fail:"✕ Fail",opt:"optional",
+  rows:[["Normal text — AA","Paragraphs and any text below large scale · SC 1.4.3"],["Large-scale text — AA","18pt and up, or 14pt bold · SC 1.4.3"],["UI components & graphical objects — AA","Field and button borders, icons, chart lines · SC 1.4.11"],["Normal text — AAA","Highest level · SC 1.4.6"],["Large-scale text — AAA","Highest level · SC 1.4.6"]],
+  s1:"Option 1 — your own color, lightness adjusted until it reaches 4.5:1:",s2:"Option 2 — the palette colors closest to yours that reach 4.5:1 on this background:",use:"Use ",
+  byvH:["Vision type","Text","Background","Ratio","Normal text AA"],
+  sysH:["Role","Color","On","Source","Ratio","Where"],
+  sys:[["Body text","CUDO black on white","All text and headings"],["Secondary text","Darkened CUDO grey","Notes and descriptions"],["Secondary text on chapter background","Darkened CUDO grey","Lightest chapter background (chapter 5)"],["Interactive color","Okabe–Ito blue","Links and primary button"],["Primary button text","CUDO white","“Confirm” in the check"],["Component borders","Darkened CUDO grey","Field and button borders"],["Chapter 1 header","CUDO light sky blue","Black text on it"],["Chapter 2 header","CUDO beige","Black text on it"],["Chapter 3 header","CUDO light green","Black text on it"],["Chapter 4 header","CUDO light pink","Black text on it"],["Chapter 5 header","CUDO light purple","Black text on it"],["Success mark","Okabe–Ito bluish green","✓ box"],["Error mark","Okabe–Ito vermillion","✕ box and error bar"],["Warning mark","Okabe–Ito orange","! box"]],
+  plate:"Plate ",of:" of ",ctrl:" — control plate",askC:"A control plate everyone can read. What number do you see?",ask:"What number do you see inside the circle?",
+  r0t:"? Inconclusive — try again",r0:"Everyone can read the control plate because its number differs from the background in lightness. Not reading it usually points to a screen or lighting problem, not your vision.",
+  r1t:"✓ No clear signs",r1:"You read most plates that rely on hue alone. This doesn't rule out a mild deficiency that a few on-screen plates can't detect.",
+  r2t:"? Inconclusive",r2:"You read some plates but not others. It may be a partial deficiency or the viewing conditions. Try again in better light, or see an optometrist.",
+  r3t:"! Possible sign of a red–green deficiency",r3:"You missed most color plates but read the control plate. This is not a diagnosis; an eye exam with an optometrist or ophthalmologist is quick and simple.",
+  read:function(n){return"You read "+n+" of 5 color plates."},again:"Retake the check",langB:"أ",langL:"ar",langT:"العربية",thP:"Color mode: ",thN:{auto:"auto (follows your device)",light:"light",dark:"dark"},thH:". Click to switch"}};
+var LANG="ar",T=G.ar;
+
+/* ---------- color math ---------- */
+function rgb(h){h=String(h).trim().replace(/^#/,"");if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  if(!/^[0-9a-fA-F]{6}$/.test(h))return null;return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function hex(a){return"#"+a.map(function(n){return("0"+Math.round(n).toString(16)).slice(-2)}).join("").toUpperCase()}
+function lin(v){v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)}
+function gam(v){v=Math.max(0,Math.min(1,v));return Math.round(255*(v<=0.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-0.055))}
+function lum(h){var c=rgb(h).map(lin);return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function cr(a,b){var x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function mix(a,b,t){var x=rgb(a),y=rgb(b);return hex([0,1,2].map(function(i){return x[i]+(y[i]-x[i])*t}))}
+var MX={p:[0.152286,1.052583,-0.204868,0.114503,0.786281,0.099216,-0.003882,-0.048116,1.051998],d:[0.367322,0.860646,-0.227968,0.280085,0.672501,0.047413,-0.011820,0.042940,0.968881],
+ t:[1.255528,-0.076749,-0.178779,-0.078411,0.930809,0.147602,0.004733,0.691367,0.303900],g:[.2126,.7152,.0722,.2126,.7152,.0722,.2126,.7152,.0722]};
+function sim(h,k){if(k==="n")return hex(rgb(h));var c=rgb(h).map(lin),m=MX[k];return hex([0,1,2].map(function(i){return gam(m[i*3]*c[0]+m[i*3+1]*c[1]+m[i*3+2]*c[2])}))}
+function lab(h){var c=rgb(h).map(lin),X=(.4124*c[0]+.3576*c[1]+.1805*c[2])/.95047,Y=.2126*c[0]+.7152*c[1]+.0722*c[2],Z=(.0193*c[0]+.1192*c[1]+.9505*c[2])/1.08883;
+  function f(t){return t>0.008856?Math.cbrt(t):7.787*t+16/116}return[116*f(Y)-16,500*(f(X)-f(Y)),200*(f(Y)-f(Z))]}
+function dE(a,b){var x=lab(a),y=lab(b);return Math.sqrt(Math.pow(x[0]-y[0],2)+Math.pow(x[1]-y[1],2)+Math.pow(x[2]-y[2],2))}
+function use(r){return r>=4.5?T.useT:r>=3?T.useE:T.useF}
+function r2(r){return r.toFixed(2)+":1"}
+
+/* ---------- data ---------- */
+var OI=[["أسود","Black","#000000"],["برتقالي","Orange","#E69F00"],["أزرق سماوي","Sky blue","#56B4E9"],["أخضر مزرق","Bluish green","#009E73"],["أصفر","Yellow","#F0E442"],["أزرق","Blue","#0072B2"],["زنجفري","Vermillion","#D55E00"],["أرجواني محمر","Reddish purple","#CC79A7"]];
+var ACC=[["أحمر","Red","#FF4B00"],["أصفر","Yellow","#FFF100"],["أخضر","Green","#03AF7A"],["أزرق","Blue","#005AFF"],["أزرق سماوي","Sky blue","#4DC4FF"],["وردي","Pink","#FF8082"],["برتقالي","Orange","#F6AA00"],["بنفسجي","Purple","#990099"],["بني","Brown","#804000"]];
+var BASE=[["وردي فاتح","Light pink","#FFCABF"],["كريمي","Cream","#FFFF80"],["أخضر مصفرّ فاتح","Light yellow-green","#D8F255"],["أزرق سماوي فاتح","Light sky blue","#BFE4FF"],["بيج","Beige","#FFCA80"],["أخضر فاتح","Light green","#77D9A8"],["بنفسجي فاتح","Light purple","#C9ACE6"]];
+var ACH=[["أبيض","White","#FFFFFF"],["رمادي فاتح","Light grey","#C8C8CB"],["رمادي","Grey","#84919E"],["أسود","Black","#000000"]];
+function nm(c){return LANG==="ar"?c[0]:c[1]}function nm2(c){return LANG==="ar"?c[1]:c[0]}
+
+/* ---------- hero dots (decorative) ---------- */
+(function(){var cv=$("heroDots"),S=280,dpr=Math.min(window.devicePixelRatio||1,2);cv.width=S*dpr;cv.height=S*dpr;var x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
+  var P=["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7"],R=S/2-2,pts=[];
+  for(var i=0;i<9000&&pts.length<900;i++){var r=2.2+rnd()*rnd()*9,a=rnd()*6.2832,d=Math.sqrt(rnd())*(R-r),px=S/2+Math.cos(a)*d,py=S/2+Math.sin(a)*d,ok=true;
+    for(var j=0;j<pts.length;j++){var q=pts[j],ex=q[0]-px,ey=q[1]-py,s=q[2]+r+1;if(ex*ex+ey*ey<s*s){ok=false;break}}
+    if(!ok)continue;pts.push([px,py,r]);x.beginPath();x.arc(px,py,r,0,6.2832);x.fillStyle=P[Math.floor(rnd()*P.length)];x.fill()}})();
+
+/* ---------- renderers ---------- */
+function bars(){var b=$("bars");b.innerHTML="";b.setAttribute("aria-label",LANG==="ar"?"ألوان لوحة Okabe–Ito الثمانية بأسمائها وقيمها":"The eight Okabe–Ito colors with names and values");
+  OI.forEach(function(c){var d=el("div");d.style.background=c[2];d.style.color=cr("#000000",c[2])>=4.5?"#000":"#fff";d.appendChild(document.createTextNode(nm(c)));d.appendChild(el("code",null,c[2]));b.appendChild(d)})}
+function copy(text,btn){function ok(){btn.textContent=T.copied;setTimeout(function(){btn.textContent=T.copy},1500)}function no(){btn.textContent=text}
+  try{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(ok,no):no()}catch(e){no()}}
+function fill(id,list){var host=$(id);host.innerHTML="";list.forEach(function(c){
+  var s=el("div","sw"),chip=el("div","chip");chip.style.background=c[2];s.appendChild(chip);
+  var m=el("div","meta"),n=el("div","nm",nm(c)),sp=el("span",null,nm2(c));sp.lang=LANG==="ar"?"en":"ar";n.appendChild(sp);m.appendChild(n);
+  var v=el("div","val");v.appendChild(el("code",null,c[2]));v.appendChild(document.createTextNode(" · "));v.appendChild(el("code",null,"RGB "+rgb(c[2]).join(", ")));m.appendChild(v);
+  var s3=el("div","sim3");["p","d","t"].forEach(function(k){var d=el("div"),i=el("i"),h=sim(c[2],k);i.style.background=h;d.appendChild(i);d.appendChild(document.createTextNode(k.toUpperCase()+" "+h));s3.appendChild(d)});m.appendChild(s3);
+  var w=cr(c[2],"#FFFFFF"),b=cr(c[2],"#000000"),x=el("div","crs");
+  x.innerHTML=T.onW+" <b class='ltr'>"+r2(w)+"</b> "+use(w)+"<br>"+T.onB+" <b class='ltr'>"+r2(b)+"</b> "+use(b);m.appendChild(x);
+  var bt=el("button","btn sm",T.copy);bt.type="button";bt.setAttribute("aria-label",T.copyA+" "+c[2]+" — "+nm(c));bt.addEventListener("click",function(){copy(c[2],bt)});bt.style.marginTop="auto";m.appendChild(bt);
+  s.appendChild(m);host.appendChild(s)})}
+function rule(){var h="<thead><tr>"+T.ruleH.map(function(x){return"<th>"+x+"</th>"}).join("")+"</tr></thead><tbody>";
+  OI.forEach(function(c){var k=cr("#000000",c[2]),w=cr("#FFFFFF",c[2]);h+="<tr><td><span class='dot' style='background:"+c[2]+"'></span>"+nm(c)+"</td><td><span class='ltr'>"+r2(k)+"</span> "+(k>=4.5?"✓":"✕")+"</td><td><span class='ltr'>"+r2(w)+"</span> "+(w>=4.5?"✓":"✕")+"</td><td>"+use(w)+"</td></tr>"});
+  $("oi-rule").innerHTML=h+"</tbody>"}
+function pairs(id,list){var host=$(id),n=0;host.innerHTML="";for(var i=0;i<list.length;i++)for(var j=i+1;j<list.length;j++){
+  var a=list[i],b=list[j],hit=[];["p","d","t"].forEach(function(k){if(dE(sim(a[2],k),sim(b[2],k))<20)hit.push(T.vn[k].split(" ")[0])});
+  if(!hit.length)continue;n++;var p=el("div","pair"),duo=el("div","duo"),x=el("i"),y=el("i");x.style.background=a[2];y.style.background=b[2];duo.appendChild(x);duo.appendChild(y);
+  var tx=el("div");tx.appendChild(document.createTextNode(nm(a)+" ↔ "+nm(b)));tx.appendChild(el("small",null,T.near+": "+hit.join(LANG==="ar"?"، ":", ")));p.appendChild(duo);p.appendChild(tx);host.appendChild(p)}
+  if(!n)host.appendChild(el("p","note",T.nopair))}
+function heat(){var V=[[2,5,9,7,3],[1,4,8,9,6],[3,6,7,5,2]],H=["8","10","12","14","16"];
+  function bad(t){return t<.5?mix("#D7191C","#FFFFBF",t*2):mix("#FFFFBF","#1A9641",(t-.5)*2)}
+  function build(id,good){var h="<tr><th></th>"+H.map(function(x){return"<th class='ltr'>"+x+":00</th>"}).join("")+"</tr>";
+    V.forEach(function(r,i){h+="<tr><th>"+T.days[i]+"</th>"+r.map(function(v){var t=(v-1)/8,c=good?mix("#FFFFFF","#0072B2",.12+t*.88):bad(t);
+      return"<td style='background:"+c+";color:"+(good?(cr("#000000",c)>=4.5?"#000":"#fff"):"transparent")+(good?";border:1px solid #6E7A86":"")+"'>"+v+"</td>"}).join("")+"</tr>"});$(id).innerHTML=h}
+  build("hm-a",false);build("hm-b",true)}
+function sysT(){var D=[["#000000","#FFFFFF"],["#55606B","#FFFFFF"],["#55606B",mix("#FFFFFF","#C9ACE6",.22)],["#0072B2","#FFFFFF"],["#FFFFFF","#0072B2"],["#6E7A86","#FFFFFF"],["#000000","#BFE4FF"],["#000000","#FFCA80"],["#000000","#77D9A8"],["#000000","#FFCABF"],["#000000","#C9ACE6"],["#009E73","#FFFFFF"],["#D55E00","#FFFFFF"],["#E69F00","#FFFFFF"]];
+  var h="<thead><tr>"+T.sysH.map(function(x){return"<th>"+x+"</th>"}).join("")+"</tr></thead><tbody>";
+  D.forEach(function(d,i){var t=T.sys[i],q=cr(d[0],d[1]);h+="<tr><td>"+t[0]+"</td><td><span class='dot' style='background:"+d[0]+"'></span><code>"+d[0]+"</code></td><td><span class='dot' style='background:"+d[1]+"'></span><code>"+d[1]+"</code></td><td>"+t[1]+"</td><td><span class='ltr'>"+r2(q)+"</span> "+use(q).charAt(0)+"</td><td>"+t[2]+"</td></tr>"});$("sys").innerHTML=h+"</tbody>"}
+
+/* ---------- simulation ---------- */
+var view=$("view"),sb=document.querySelectorAll(".simg button"),banner=$("banner"),curV="n";
+function setV(v){curV=v;Array.prototype.forEach.call(sb,function(o){o.setAttribute("aria-pressed",o.getAttribute("data-v")===v?"true":"false")});
+  view.style.filter=v==="n"?"none":"url(#sim-"+v+")";banner.hidden=v==="n";if(v!=="n")$("banner-t").textContent=T.banner+T.vn[v]+T.approx;pad()}
+Array.prototype.forEach.call(sb,function(b){b.addEventListener("click",function(){setV(b.getAttribute("data-v"))})});
+$("banner-off").addEventListener("click",function(){setV("n")});
+function pad(){var h=document.querySelector(".top").offsetHeight;document.documentElement.style.scrollPaddingTop=(h+12)+"px"}
+window.addEventListener("resize",pad);
+
+/* ---------- theme: one button that cycles auto → light → dark ---------- */
+var TH={cur:"auto"};
+(function(){var R=document.documentElement,init=R.getAttribute("data-theme"),b=$("thm"),order=["auto","light","dark"],
+  IC={light:'<circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 1.8v2.8M12 19.4v2.8M1.8 12h2.8M19.4 12h2.8M4.8 4.8l2 2M17.2 17.2l2 2M4.8 19.2l2-2M17.2 6.8l2-2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+      dark:'<path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" fill="currentColor"/>',
+      auto:'<circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/>'};
+  function label(){var t=T.thP+T.thN[TH.cur]+T.thH;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[TH.cur]+'</svg>';b.title=t;b.setAttribute("aria-label",t)}
+  function ap(t,save){TH.cur=t;if(t==="auto"){if(init)R.setAttribute("data-theme",init);else R.removeAttribute("data-theme")}else R.setAttribute("data-theme",t);label();
+    if(save){try{localStorage.setItem("cg-theme",t)}catch(e){}}}
+  b.addEventListener("click",function(){ap(order[(order.indexOf(TH.cur)+1)%3],true)});TH.label=label;
+  var sv=null;try{sv=localStorage.getItem("cg-theme")}catch(e){}ap(sv==="light"||sv==="dark"?sv:"auto",false)})();
+
+/* ---------- contrast checker ---------- */
+var fgC=$("fg-c"),fgT=$("fg-t"),bgC=$("bg-c"),bgT=$("bg-t"),ALL=OI.map(function(c){return[c,"Okabe–Ito"]}).concat(ACC.concat(BASE,ACH).map(function(c){return[c,"CUDO"]}));
+function opts(){[["fg-s",fgT],["bg-s",bgT]].forEach(function(p){var s=$(p[0]);s.innerHTML="";s.appendChild(new Option(T.pick,""));ALL.forEach(function(c){s.appendChild(new Option(nm(c[0])+" — "+c[1]+" "+c[0][2],c[0][2]))})})}
+[["fg-s",fgT],["bg-s",bgT]].forEach(function(p){var s=$(p[0]);s.addEventListener("change",function(){if(s.value){p[1].value=s.value;upd()}s.value=""})});
+function fix(fg,bg){var f=rgb(fg),dark=lum(bg)>0.18;for(var i=1;i<=100;i++){var t=i/100,c=hex(f.map(function(v){return dark?v*(1-t):v+(255-v)*t}));if(cr(c,bg)>=4.5)return c}return null}
+function sbtn(color,label){var b=el("button","btn sm");b.type="button";var i=el("i");i.style.background=color;b.appendChild(i);b.appendChild(document.createTextNode(label));b.appendChild(el("code",null,color));
+  b.addEventListener("click",function(){fgT.value=color;upd()});return b}
+function upd(){var f=rgb(fgT.value),b=rgb(bgT.value);if(!f||!b){$("vtxt").textContent=T.bad;return}
+  var F=hex(f),B=hex(b);fgC.value=F;bgC.value=B;$("prev").style.background=B;$("prev").style.color=F;
+  var r=cr(F,B);$("ratio").textContent=r2(r);$("vtxt").textContent=r>=7?T.v3:r>=4.5?T.v2:r>=3?T.v1:T.v0;
+  $("mptr").style.insetInlineStart=(Math.log(r)/Math.log(21)*100).toFixed(1)+"%";
+  var L=[[4.5,0],[3,1],[3,2],[7,3],[4.5,4]],h="<thead><tr>"+T.resH.map(function(x){return"<th>"+x+"</th>"}).join("")+"</tr></thead><tbody>";
+  L.forEach(function(l){var row=T.rows[l[1]];h+="<tr><td>"+row[0]+(l[1]>2?" <small style='display:inline'>("+T.opt+")</small>":"")+"<small>"+row[1]+"</small></td><td class='ltr'>"+l[0]+":1</td><td><b>"+(r>=l[0]?T.pass:T.fail)+"</b></td></tr>"});
+  $("res").innerHTML=h+"</tbody>";
+  var g="<thead><tr>"+T.byvH.map(function(x){return"<th>"+x+"</th>"}).join("")+"</tr></thead><tbody>";
+  ["n","p","d","t","g"].forEach(function(k){var a=sim(F,k),c=sim(B,k),q=cr(a,c);g+="<tr><td>"+T.vn[k]+"</td><td><span class='dot' style='background:"+a+"'></span><code>"+a+"</code></td><td><span class='dot' style='background:"+c+"'></span><code>"+c+"</code></td><td class='ltr'>"+r2(q)+"</td><td><b>"+(q>=4.5?T.pass:T.fail)+"</b></td></tr>"});
+  $("byv").innerHTML=g+"</tbody>";
+  var sg=$("sugg");sg.innerHTML="";if(r>=4.5)return;
+  var x=fix(F,B);if(x){sg.appendChild(el("span",null,T.s1));sg.appendChild(sbtn(x,T.use))}
+  var pass=ALL.filter(function(c){return cr(c[0][2],B)>=4.5&&c[0][2]!==F}).sort(function(a,b){return dE(a[0][2],F)-dE(b[0][2],F)}).slice(0,3);
+  if(pass.length){sg.appendChild(el("span",null,T.s2));pass.forEach(function(c){sg.appendChild(sbtn(c[0][2],nm(c[0])+" "))})}}
+fgC.addEventListener("input",function(){fgT.value=fgC.value.toUpperCase();upd()});bgC.addEventListener("input",function(){bgT.value=bgC.value.toUpperCase();upd()});
+fgT.addEventListener("input",upd);bgT.addEventListener("input",upd);
+$("swap").addEventListener("click",function(){var x=fgT.value;fgT.value=bgT.value;bgT.value=x;upd()});
+
+/* ---------- indicative check ---------- */
+var PL=[{d:"35",f:[16,34],b:[84,106],ctrl:true},{d:"68",f:[6,26],b:[76,100]},{d:"27",f:[14,32],b:[86,108]},{d:"94",f:[10,28],b:[78,102]},{d:"51",f:[18,36],b:[82,104]},{d:"83",f:[8,26],b:[88,110]}],S=330;
+function mask(t){var m=document.createElement("canvas");m.width=S;m.height=S;var c=m.getContext("2d");c.fillStyle="#000";c.fillRect(0,0,S,S);c.fillStyle="#fff";c.strokeStyle="#fff";c.lineJoin="round";
+  c.textAlign="center";c.textBaseline="middle";c.font="700 "+(t.length>1?176:205)+"px Arial,Helvetica,sans-serif";c.lineWidth=14;c.strokeText(t,S/2,S/2+4);c.fillText(t,S/2,S/2+4);return c.getImageData(0,0,S,S).data}
+function hc(r,tone){var h=r[0]+Math.random()*(r[1]-r[0]),s=34+Math.random()*22,l=tone==="dark"?27+Math.random()*11:tone==="light"?69+Math.random()*13:47+Math.random()*25;return"hsl("+h.toFixed(1)+","+s.toFixed(1)+"%,"+l.toFixed(1)+"%)"}
+function draw(sp){var cv=$("plate"),dpr=Math.min(window.devicePixelRatio||1,2);cv.width=S*dpr;cv.height=S*dpr;var ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle="#F1F2EE";ctx.beginPath();ctx.arc(S/2,S/2,S/2-1,0,6.2832);ctx.fill();var mk=mask(sp.d),R=S/2-3,cell=20,grid={};
+  for(var i=0;i<22000;i++){var r=1.9+Math.random()*Math.random()*6.6,a=Math.random()*6.2832,dd=Math.sqrt(Math.random())*(R-r),x=S/2+Math.cos(a)*dd,y=S/2+Math.sin(a)*dd,gx=(x/cell)|0,gy=(y/cell)|0,hit=false;
+    for(var p=gx-1;p<=gx+1&&!hit;p++)for(var q=gy-1;q<=gy+1&&!hit;q++){var arr=grid[p+","+q];if(!arr)continue;for(var k=0;k<arr.length;k++){var o=arr[k],ex=o.x-x,ey=o.y-y,sm=o.r+r+.55;if(ex*ex+ey*ey<sm*sm){hit=true;break}}}
+    if(hit)continue;var key=gx+","+gy;(grid[key]||(grid[key]=[])).push({x:x,y:y,r:r});var inF=mk[((y|0)*S+(x|0))*4]>128;ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fillStyle=inF?hc(sp.f,sp.ctrl?"dark":null):hc(sp.b,sp.ctrl?"light":null);ctx.fill()}}
+function norm(s){return String(s).replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-0x6F0}).replace(/\D/g,"")}
+var ci=0,sc=0,ctl=true,done=false,prog=$("cvt-prog"),ask=$("cvt-ask"),rowE=$("cvt-row"),inB=$("cvt-in"),res=$("cvt-res");
+function texts(){var sp=PL[Math.min(ci,PL.length-1)];prog.textContent=T.plate+(ci+1)+T.of+PL.length+(sp.ctrl?T.ctrl:"");ask.textContent=sp.ctrl?T.askC:T.ask;if(done)end()}
+function show(){draw(PL[ci]);texts();inB.value=""}
+function ans(v){setV("n");var sp=PL[ci],ok=norm(v)===sp.d;if(sp.ctrl){if(!ok)ctl=false}else if(ok)sc++;ci++;if(ci<PL.length){show();inB.focus()}else{done=true;end()}}
+function end(){rowE.hidden=true;prog.hidden=true;ask.hidden=true;var k=!ctl?0:sc>=4?1:sc>=2?2:3;
+  res.hidden=false;res.innerHTML="";var d=el("div","verdict");d.appendChild(el("h4",null,T["r"+k+"t"]));d.appendChild(el("p",null,T["r"+k]));d.appendChild(el("p",null,T.read(sc)));
+  var ag=el("button","btn",T.again);ag.type="button";ag.style.marginTop="10px";ag.addEventListener("click",function(){ci=0;sc=0;ctl=true;done=false;res.hidden=true;rowE.hidden=false;prog.hidden=false;ask.hidden=false;show()});d.appendChild(ag);res.appendChild(d)}
+$("cvt-ok").addEventListener("click",function(){ans(inB.value)});$("cvt-no").addEventListener("click",function(){ans("")});
+inB.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ans(inB.value)}});
+
+/* ---------- language ---------- */
+var AR={},ARA={},ART={};
+Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(e){var k=e.getAttribute("data-t");if(!(k in AR))AR[k]=e.innerHTML});
+Array.prototype.forEach.call(document.querySelectorAll("[data-ta]"),function(e){ARA[e.getAttribute("data-ta")]=e.getAttribute("aria-label")});
+Array.prototype.forEach.call(document.querySelectorAll("[data-tt]"),function(e){ART[e.getAttribute("data-tt")]=e.getAttribute("title")});
+function renderAll(){bars();fill("oi",OI);fill("acc",ACC);fill("base",BASE);fill("ach",ACH);rule();pairs("p-oi",OI);pairs("p-cu",ACC);heat();sysT();opts();upd();texts();if(curV!=="n")setV(curV)}
+function setLang(l,save){LANG=l;T=G[l];var R=document.documentElement;R.lang=l;R.dir=l==="ar"?"rtl":"ltr";
+  var S1=l==="ar"?AR:EN,S2=l==="ar"?ARA:ENA;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(e){var k=e.getAttribute("data-t");if(S1[k]!=null)e.innerHTML=S1[k]});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ta]"),function(e){var k=e.getAttribute("data-ta");if(S2[k]!=null)e.setAttribute("aria-label",S2[k])});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tt]"),function(e){var k=e.getAttribute("data-tt"),v=l==="ar"?ART[k]:ENA[k];if(v!=null)e.setAttribute("title",v)});
+  document.title=l==="ar"?"دليل الألوان لذوي الاضطرابات اللونية":"Color Guide for People with Color Vision Deficiency";var lb=$("lang");lb.textContent=T.langB;lb.lang=T.langL;lb.setAttribute("aria-label",l==="ar"?"Switch to English":"التبديل إلى العربية");lb.title=T.langT;TH.label();
+  renderAll();pad();if(save){try{localStorage.setItem("cg-lang",l)}catch(e){}}}
+$("lang").addEventListener("click",function(){setLang(LANG==="ar"?"en":"ar",true)});
+var sl=null;try{sl=localStorage.getItem("cg-lang")}catch(e){}
+show();setLang(sl==="en"?"en":"ar",false);
+})();
+</script>
+</body>
+</html>
