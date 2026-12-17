@@ -753,7 +753,7 @@ function copy(text,btn){function ok(){btn.textContent=T.copied;setTimeout(functi
   try{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(ok,no):no()}catch(e){no()}}
 function fill(id,list){var host=$(id);host.innerHTML="";list.forEach(function(c){
   var s=el("div","sw"),chip=el("div","chip");chip.style.background=c[2];s.appendChild(chip);
-  var m=el("div","meta"),n=el("div","nm",nm(c)),sp=el("span",null,nm2(c));sp.lang=LANG==="ar"?"en":"ar";n.appendChild(sp);m.appendChild(n);
+  var m=el("div","meta"),n=el("div","nm",nm(c));if(LANG==="ar"){var sp=el("span",null,c[1]);sp.lang="en";n.appendChild(sp)}m.appendChild(n);
   var v=el("div","val");v.appendChild(el("code",null,c[2]));v.appendChild(document.createTextNode(" · "));v.appendChild(el("code",null,"RGB "+rgb(c[2]).join(", ")));m.appendChild(v);
   var s3=el("div","sim3");["p","d","t"].forEach(function(k){var d=el("div"),i=el("i"),h=sim(c[2],k);i.style.background=h;d.appendChild(i);d.appendChild(document.createTextNode(k.toUpperCase()+" "+h));s3.appendChild(d)});m.appendChild(s3);
   var w=cr(c[2],"#FFFFFF"),b=cr(c[2],"#000000"),x=el("div","crs");
@@ -834,6 +834,7 @@ function draw(sp){var cv=$("plate"),dpr=Math.min(window.devicePixelRatio||1,2);c
   for(var i=0;i<22000;i++){var r=1.9+Math.random()*Math.random()*6.6,a=Math.random()*6.2832,dd=Math.sqrt(Math.random())*(R-r),x=S/2+Math.cos(a)*dd,y=S/2+Math.sin(a)*dd,gx=(x/cell)|0,gy=(y/cell)|0,hit=false;
     for(var p=gx-1;p<=gx+1&&!hit;p++)for(var q=gy-1;q<=gy+1&&!hit;q++){var arr=grid[p+","+q];if(!arr)continue;for(var k=0;k<arr.length;k++){var o=arr[k],ex=o.x-x,ey=o.y-y,sm=o.r+r+.55;if(ex*ex+ey*ey<sm*sm){hit=true;break}}}
     if(hit)continue;var key=gx+","+gy;(grid[key]||(grid[key]=[])).push({x:x,y:y,r:r});var inF=mk[((y|0)*S+(x|0))*4]>128;ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fillStyle=inF?hc(sp.f,sp.ctrl?"dark":null):hc(sp.b,sp.ctrl?"light":null);ctx.fill()}}
+var used={};function gen(){var prev=used;used={};PL.forEach(function(sp){var d;do{var a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*8);d=""+a+b}while(a===b||used[d]||prev[d]);used[d]=1;sp.d=d});for(var i=PL.length-1;i>1;i--){var j=1+Math.floor(Math.random()*i),t=PL[i];PL[i]=PL[j];PL[j]=t}}
 function norm(s){return String(s).replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-0x6F0}).replace(/\D/g,"")}
 var ci=0,sc=0,ctl=true,done=false,prog=$("cvt-prog"),ask=$("cvt-ask"),rowE=$("cvt-row"),inB=$("cvt-in"),res=$("cvt-res");
 function texts(){var sp=PL[Math.min(ci,PL.length-1)];prog.textContent=T.plate+(ci+1)+T.of+PL.length+(sp.ctrl?T.ctrl:"");ask.textContent=sp.ctrl?T.askC:T.ask;if(done)end()}
@@ -841,7 +842,7 @@ function show(){draw(PL[ci]);texts();inB.value=""}
 function ans(v){setV("n");var sp=PL[ci],ok=norm(v)===sp.d;if(sp.ctrl){if(!ok)ctl=false}else if(ok)sc++;ci++;if(ci<PL.length){show();inB.focus()}else{done=true;end()}}
 function end(){rowE.hidden=true;prog.hidden=true;ask.hidden=true;var k=!ctl?0:sc>=4?1:sc>=2?2:3;
   res.hidden=false;res.innerHTML="";var d=el("div","verdict");d.appendChild(el("h4",null,T["r"+k+"t"]));d.appendChild(el("p",null,T["r"+k]));d.appendChild(el("p",null,T.read(sc)));
-  var ag=el("button","btn",T.again);ag.type="button";ag.style.marginTop="10px";ag.addEventListener("click",function(){ci=0;sc=0;ctl=true;done=false;res.hidden=true;rowE.hidden=false;prog.hidden=false;ask.hidden=false;show()});d.appendChild(ag);res.appendChild(d)}
+  var ag=el("button","btn",T.again);ag.type="button";ag.style.marginTop="10px";ag.addEventListener("click",function(){gen();ci=0;sc=0;ctl=true;done=false;res.hidden=true;rowE.hidden=false;prog.hidden=false;ask.hidden=false;show()});d.appendChild(ag);res.appendChild(d)}
 $("cvt-ok").addEventListener("click",function(){ans(inB.value)});$("cvt-no").addEventListener("click",function(){ans("")});
 inB.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ans(inB.value)}});
 
@@ -860,7 +861,7 @@ function setLang(l,save){LANG=l;T=G[l];var R=document.documentElement;R.lang=l;R
   renderAll();pad();if(save){try{localStorage.setItem("cg-lang",l)}catch(e){}}}
 $("lang").addEventListener("click",function(){setLang(LANG==="ar"?"en":"ar",true)});
 var sl=null;try{sl=localStorage.getItem("cg-lang")}catch(e){}
-show();setLang(sl==="en"?"en":"ar",false);
+gen();show();setLang(sl==="en"?"en":"ar",false);
 })();
 </script>
 </body>
